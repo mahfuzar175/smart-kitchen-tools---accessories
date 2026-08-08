@@ -1,0 +1,3106 @@
+
+<!doctype html>
+<html lang="bn">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="csrf-token" content="{{ csrf_token() }}" />
+    <title>Smart Kitchen Tools & Accessories – Prodhan.com</title>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="icon"
+      href="https://storage.biddabari.online/biddabari-bucket/uploads/all/4PCgKQGv93MGiJXMIdyMFGboRpRR2GV8YNam0JIE.webp"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Anek Bangla", sans-serif;
+        background: #fff;
+        color: #1e293b;
+        overflow-x: hidden;
+        padding-bottom: 70px;
+      }
+      img {
+        max-width: 100%;
+        display: block;
+      }
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+      .font-heading {
+        font-family: "Anek Bangla", sans-serif;
+      }
+
+      /* ══ VARIABLES — RED & BLUE THEME ══ */
+      :root {
+        --blue-500: #2563eb;
+        --blue-700: #1d4ed8;
+        --blue-800: #1e3a8a;
+        --blue-900: #0b1638;
+        --blue-50: #eff6ff;
+        --red-500: #ef4444;
+        --red-500: #dc2626;
+        --red-700: #b91c1c;
+        --green-wa: #25d366;
+        --grad-blue: linear-gradient(135deg, #2563eb, #1d4ed8);
+        --grad-hero: #fef9f5;
+      }
+
+      /* ══ ANIMATIONS ══ */
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-10px);
+        }
+      }
+      @keyframes shimmer {
+        0% {
+          background-position: -200% 0;
+        }
+        100% {
+          background-position: 200% 0;
+        }
+      }
+      @keyframes pulse-ring-blue {
+        0% {
+          box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.4);
+        }
+        70% {
+          box-shadow: 0 0 0 12px rgba(37, 99, 235, 0);
+        }
+        100% {
+          box-shadow: 0 0 0 0 rgba(37, 99, 235, 0);
+        }
+      }
+      @keyframes pulse-ring-red {
+        0% {
+          box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.45);
+        }
+        70% {
+          box-shadow: 0 0 0 10px rgba(220, 38, 38, 0);
+        }
+        100% {
+          box-shadow: 0 0 0 0 rgba(220, 38, 38, 0);
+        }
+      }
+      @keyframes star-twinkle {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.35;
+        }
+      }
+      .sa {
+        opacity: 0;
+        transform: translateY(20px);
+        transition:
+          opacity 0.6s ease,
+          transform 0.6s ease;
+      }
+      .sa.vis {
+        opacity: 1;
+        transform: none;
+      }
+      .float-anim {
+        animation: float 3s ease-in-out infinite;
+      }
+
+      /* ══ URGENCY BAR (RED) — identical on all devices ══ */
+      .urgency-bar {
+        background: linear-gradient(
+          90deg,
+          #b91c1c,
+          #dc2626,
+          #ef4444,
+          #dc2626,
+          #b91c1c
+        );
+        background-size: 300% 100%;
+        animation: shimmer 4s linear infinite;
+        color: #fff;
+        padding: 11px 44px 11px 12px;
+        font-family: "Anek Bangla", sans-serif;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 19px;
+        font-weight: 800;
+        position: relative;
+        z-index: 50;
+        overflow-x: auto;
+      }
+      .urgency-inner {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: nowrap;
+        margin: 0 auto;
+      }
+      .urgency-msg {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      .urgency-timer {
+        background: rgba(255, 255, 255, 0.18);
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        padding: 6px 26px;
+        border-radius: 20px;
+        font-weight: 800;
+        font-size: 16px;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        white-space: nowrap;
+        flex-shrink: 0;
+        font-family: "Anek Bangla", sans-serif;
+      }
+      .urgency-btn {
+        background: #fff;
+        color: #b91c1c;
+        padding: 8px 18px;
+        border-radius: 20px;
+        font-weight: 800;
+        font-size: 16px;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        white-space: nowrap;
+        transition: 0.2s;
+        flex-shrink: 0;
+        font-family: "Anek Bangla", sans-serif;
+      }
+      .urgency-btn:hover {
+        transform: translateY(-1px);
+        color: #991b1b;
+      }
+      .urgency-close {
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.9);
+        color: #b91c1c;
+        border: none;
+        font-size: 11px;
+        font-weight: 800;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        cursor: pointer;
+        line-height: 1;
+        transition: 0.2s;
+        padding: 0;
+        position: absolute;
+        right: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+      }
+      .urgency-close:hover {
+        background: #fff;
+        transform: translateY(-50%) scale(1.08);
+      }
+
+      @media (max-width: 576px) {
+        .urgency-bar {
+          padding: 10px 42px 10px 10px;
+          font-size: 14px;
+        }
+        .urgency-inner {
+          flex-wrap: wrap;
+          justify-content: center;
+          row-gap: 8px;
+        }
+        .urgency-msg {
+          flex: 0 0 100%;
+          justify-content: center;
+          font-size: 13px;
+        }
+        .urgency-timer {
+          font-size: 12px;
+          padding: 5px 18px;
+        }
+        .urgency-btn {
+          font-size: 12px;
+          padding: 6px 14px;
+        }
+        .urgency-close {
+          top: 12px;
+          transform: none;
+        }
+        .urgency-close:hover {
+          transform: scale(1.08);
+        }
+      }
+
+      /* ══ HERO ══ */
+      .hero {
+        position: relative;
+        overflow: hidden;
+        min-height: 65vh;
+        padding: 70px 16px 60px;
+        font-family: "Anek Bangla", sans-serif;
+      }
+      .hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image: url(https://storage.biddabari.online/biddabari-bucket/uploads/all/double-layer-mug-asset/Header_Banner_PC.webp);
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+        background-position: center;
+        background-size: cover;
+        opacity: 0.9;
+        z-index: -1;
+      }
+      .hero-deco {
+        position: absolute;
+        pointer-events: none;
+        border-radius: 50%;
+        filter: blur(50px);
+        opacity: 0.45;
+      }
+      .hero-deco-1 {
+        top: -80px;
+        left: -80px;
+        width: 300px;
+        height: 300px;
+        background: #bfdbfe;
+      }
+      .hero-deco-2 {
+        bottom: -50px;
+        right: -50px;
+        width: 340px;
+        height: 340px;
+        background: #fecaca;
+      }
+      .toy-float {
+        position: absolute;
+        font-size: 26px;
+        opacity: 0.18;
+        pointer-events: none;
+        z-index: 2;
+        animation: float 3s ease-in-out infinite;
+      }
+      /* Clean, distraction-free hero background on small devices */
+      @media (max-width: 576px) {
+        .hero {
+          position: relative;
+          background-image: url(https://storage.biddabari.online/biddabari-bucket/uploads/all/double-layer-mug-asset/Header_Banner_Mobile.webp);
+          background-repeat: no-repeat;
+          background-position: center;
+          background-size: cover;
+          padding: 20px 14px 28px;
+          z-index: 1;
+        }
+
+        .hero::before {
+          content: "";
+          position: absolute;
+          inset: 0;
+          overflow: hidden;
+          background: rgba(128, 125, 125, 0.349);
+          z-index: -1;
+        }
+      }
+      .hero-deco,
+      .toy-float {
+        display: none;
+      }
+
+      .hero-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: var(--blue-700);
+        color: #fff;
+        padding: 5px 14px;
+        border-radius: 50px;
+        font-size: 13px;
+        font-weight: 700;
+        margin-bottom: 14px;
+        box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+      }
+      .hero-h1 {
+        font-size: clamp(1.7rem, 6vw, 3rem);
+        font-weight: 800;
+        line-height: 1.15;
+        margin-bottom: 10px;
+        color: #1e293b;
+      }
+      @media (max-width: 576px) {
+        .hero-h1 {
+          font-size: 1.4rem;
+        }
+      }
+      .hero-h1 .grad-text {
+        background: linear-gradient(135deg, #eb328e, #903ae0, #1619db);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        color: transparent;
+      }
+      .hero-sub {
+        font-size: clamp(14px, 3vw, 17px);
+        color: #364355;
+        margin-bottom: 18px;
+        line-height: 1.55;
+        font-weight: 500;
+      }
+      .hero-price {
+        display: flex;
+        align-items: baseline;
+        justify-content: center;
+        gap: 10px;
+        margin-bottom: 16px;
+        flex-wrap: wrap;
+      }
+      .hero-price .orig {
+        font-size: 16px;
+        color: #94a3b8;
+        text-decoration: line-through;
+      }
+      .hero-price .sale {
+        font-size: 28px;
+        font-weight: 800;
+        color: var(--red-500);
+      }
+      .hero-price .save {
+        background: #dcfce7;
+        color: #16a34a;
+        padding: 3px 10px;
+        border-radius: 8px;
+        font-size: 12px;
+        font-weight: 700;
+        border: 1px solid #bbf7d0;
+      }
+
+      .hero-timer {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        margin-bottom: 22px;
+        flex-wrap: wrap;
+      }
+
+      @media (max-width: 576px) {
+        .hero-timer {
+          flex-wrap: nowrap;
+          gap: 4px;
+          margin-bottom: 16px;
+          width: 100%;
+          padding: 0 6px;
+        }
+        .timer-label {
+          font-size: 10px;
+          padding: 3px 6px;
+          white-space: nowrap;
+          flex-shrink: 0;
+        }
+        .t-box {
+          width: 38px;
+          height: 38px;
+          border-radius: 7px;
+          flex-shrink: 0;
+        }
+        .t-num {
+          font-size: 14px;
+        }
+        .t-lbl {
+          font-size: 7px;
+          margin-top: 1px;
+        }
+        .t-sep {
+          font-size: 14px;
+          margin-top: -6px;
+          flex-shrink: 0;
+        }
+      }
+      .timer-label {
+        font-size: 12px;
+        font-weight: 700;
+        color: #b91c1c;
+        background: #fef2f2;
+        padding: 4px 10px;
+        border-radius: 50px;
+        border: 1px solid #fecaca;
+        animation: pulse-ring-red 2s infinite;
+      }
+      .t-box {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background: #fff;
+        border: 1.5px solid #bfdbfe;
+        border-radius: 10px;
+        width: 54px;
+        height: 54px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+      }
+      .t-num {
+        font-size: 21px;
+        font-weight: 800;
+        color: var(--blue-700);
+        line-height: 1;
+      }
+      .t-lbl {
+        font-size: 9px;
+        font-weight: 700;
+        color: #94a3b8;
+        margin-top: 2px;
+        text-transform: uppercase;
+      }
+      .t-sep {
+        font-size: 21px;
+        font-weight: 800;
+        color: #93c5fd;
+        margin-top: -8px;
+        animation: star-twinkle 1s infinite;
+      }
+
+      /* ══ CTA BUTTON GROUP (used across page) ══ */
+      .cta-group {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        max-width: 420px;
+        margin: 0 auto;
+      }
+      .btn-order-main {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+        color: #fff;
+        padding: 15px 24px;
+        border-radius: 12px;
+        font-size: 16px;
+        font-weight: 700;
+        border: none;
+        cursor: pointer;
+        font-family: "Anek Bangla", sans-serif;
+        box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+        transition: 0.2s;
+        width: 100%;
+        letter-spacing: 0.2px;
+        animation: pulse-ring-blue 2.2s infinite;
+      }
+      .btn-order-main:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(37, 99, 235, 0.35);
+        color: #fff;
+        animation: none;
+      }
+      .cta-sub-row {
+        display: flex;
+        gap: 10px;
+      }
+      .btn-wa-outline,
+      .btn-call-outline {
+        flex: 1;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        padding: 12px 14px;
+        border-radius: 12px;
+        font-size: 14px;
+        font-weight: 700;
+        font-family: "Anek Bangla", sans-serif;
+        transition: 0.2s;
+        border: 1.5px solid;
+        background: #fff;
+      }
+      .btn-wa-outline {
+        color: var(--green-wa);
+        border-color: var(--green-wa);
+      }
+      .btn-wa-outline:hover {
+        background: var(--green-wa);
+        color: #fff;
+      }
+      .btn-call-outline {
+        color: var(--blue-700);
+        border-color: var(--blue-700);
+      }
+      .btn-call-outline:hover {
+        background: var(--blue-700);
+        color: #fff;
+      }
+
+      /* ══ TRUST STRIP ══ */
+      .trust-strip {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 14px;
+        padding: 12px 16px;
+        background: #fff;
+        border-top: 1px solid #f1f5f9;
+        border-bottom: 1px solid #f1f5f9;
+      }
+      .trust-item {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 13px;
+        font-weight: 500;
+        color: #475569;
+      }
+
+      /* ══ SECTION TITLE ══ */
+      .sec-title-wrap {
+        text-align: center;
+        margin-bottom: 30px;
+        padding: 0 12px;
+      }
+      .sec-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: var(--blue-50);
+        color: var(--blue-700);
+        padding: 5px 14px;
+        border-radius: 50px;
+        font-size: 13px;
+        font-weight: 700;
+        margin-bottom: 10px;
+        border: 1px solid #bfdbfe;
+        font-family: "Anek Bangla", sans-serif;
+      }
+      .sec-label.on-dark {
+        background: rgba(255, 255, 255, 0.08);
+        color: #93c5fd;
+        border-color: rgba(147, 197, 253, 0.3);
+      }
+      .sec-h2 {
+        font-family: "Anek Bangla", sans-serif;
+        font-size: clamp(1.4rem, 4vw, 2.1rem);
+        font-weight: 800;
+        color: #1e293b;
+        line-height: 1.25;
+        margin-bottom: 8px;
+      }
+      .sec-h2 span {
+        background: linear-gradient(135deg, #ec4899, #a855f7, #6366f1);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        color: transparent;
+      }
+      .sec-h2.on-dark {
+        color: #fff;
+      }
+      .sec-desc {
+        font-size: 15px;
+        color: #64748b;
+        max-width: 600px;
+        margin: 0 auto;
+      }
+      .sec-desc.on-dark {
+        color: #94a3b8;
+      }
+
+      /* ══ PRODUCTS GRID ══ */
+      .products-section {
+        padding: 40px 16px 50px;
+        background: linear-gradient(180deg, #f8fafc, #fff);
+      }
+      .prod-card {
+        background: #fff;
+        border-radius: 16px;
+        overflow: hidden;
+        border: 1.5px solid #f1f5f9;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        transition: all 0.3s;
+        position: relative;
+        height: 90%;
+        display: flex;
+        flex-direction: column;
+      }
+      .prod-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.1);
+        border-color: var(--blue-500);
+      }
+      .prod-card.selected {
+        border-color: var(--red-500);
+        box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.12);
+      }
+      .prod-badge {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        z-index: 5;
+        background: linear-gradient(135deg, #dc2626, #b91c1c);
+        color: #fff;
+        padding: 3px 9px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 800;
+        box-shadow: 0 3px 8px rgba(220, 38, 38, 0.4);
+      }
+      .prod-hot {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        z-index: 5;
+        background: linear-gradient(135deg, #2563eb, #1d4ed8);
+        color: #fff;
+        padding: 3px 9px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 800;
+        box-shadow: 0 3px 8px rgba(37, 99, 235, 0.4);
+        display: none;
+      }
+      .prod-hot.show {
+        display: block;
+      }
+      .prod-img-wrap {
+        width: 100%;
+        aspect-ratio: 1/1;
+        overflow: hidden;
+        background: #eff6ff;
+        cursor: pointer;
+      }
+      .prod-img {
+        width: 100%;
+        object-fit: cover;
+        transition: transform 0.4s;
+      }
+      .prod-card:hover .prod-img {
+        transform: scale(1.07);
+      }
+      .prod-body {
+        padding: 12px;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        text-align: center;
+      }
+      .prod-name {
+        font-family: "Anek Bangla", sans-serif;
+        font-size: 14px;
+        font-weight: 700;
+        color: #1e293b;
+        margin-bottom: 8px;
+        line-height: 1.3;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+      @media (min-width: 640px) {
+        .prod-name {
+          font-size: 16px;
+        }
+      }
+      .prod-sku {
+        font-size: 10px;
+        color: #94a3b8;
+        font-weight: 600;
+        margin-bottom: 6px;
+        letter-spacing: 0.3px;
+      }
+      .prod-sku,
+      .co-cart-sku,
+      .oc-row-sku {
+        display: none !important;
+      }
+      .prod-size {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        background: var(--blue-50);
+        color: var(--blue-700);
+        font-size: 11px;
+        font-weight: 700;
+        padding: 3px 10px;
+        border-radius: 20px;
+        margin: 0 auto 8px;
+        width: fit-content;
+      }
+      .prod-price-row {
+        display: flex;
+        align-items: baseline;
+        justify-content: center;
+        gap: 6px;
+        margin-bottom: 10px;
+        flex-wrap: wrap;
+      }
+      .prod-orig {
+        font-size: 12px;
+        color: #94a3b8;
+        font-weight: 400;
+        position: relative;
+      }
+      .prod-orig::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: -3%;
+        width: 106%;
+        height: 1.5px;
+        background: #ef4444;
+        transform: rotate(-12deg);
+      }
+      .prod-sale {
+        font-size: 18px;
+        font-weight: 800;
+        color: var(--red-500);
+      }
+      @media (min-width: 640px) {
+        .prod-sale {
+          font-size: 21px;
+        }
+      }
+      .prod-save {
+        background: #dcfce7;
+        color: #16a34a;
+        padding: 2px 8px;
+        border-radius: 6px;
+        font-size: 11px;
+        font-weight: 700;
+        border: 1px solid #bbf7d0;
+      }
+      .prod-add-btn {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        background: var(--grad-blue);
+        color: #fff;
+        padding: 10px;
+        border-radius: 10px;
+        border: none;
+        cursor: pointer;
+        font-family: "Anek Bangla", sans-serif;
+        font-size: 14px;
+        font-weight: 700;
+        transition: all 0.25s;
+        margin-top: auto;
+      }
+      .prod-add-btn:hover {
+        opacity: 0.9;
+        transform: translateY(-1px);
+        color: #fff;
+      }
+      .prod-add-btn.added {
+        background: linear-gradient(135deg, #dc2626, #b91c1c);
+      }
+      .prod-qty-ctrl {
+        display: none;
+        align-items: center;
+        justify-content: space-between;
+        background: #f8fafc;
+        border-radius: 8px;
+        overflow: hidden;
+        margin-top: 8px;
+        border: 1.5px solid #bfdbfe;
+      }
+      .prod-qty-ctrl.show {
+        display: flex;
+      }
+      .prod-qty-btn {
+        width: 32px;
+        height: 32px;
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        font-size: 18px;
+        font-weight: 700;
+        color: var(--blue-700);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: background 0.15s;
+      }
+      .prod-qty-btn:hover {
+        background: var(--blue-50);
+      }
+      .prod-qty-val {
+        font-size: 15px;
+        font-weight: 700;
+        color: #1e293b;
+      }
+
+      /* ══ FEATURES SECTION (image 1 style) ══ */
+      .features-section {
+        padding: 44px 16px;
+        background: #fef9f5;
+      }
+      /* ══ USE-CASE SECTION — distinct bg so it doesn't blend into features-section above ══ */
+      .usecase-section {
+        padding: 44px 16px;
+        background: var(--blue-50);
+      }
+      .usecase-section .feat-card {
+        background: #fff;
+      }
+      .usecase-section .feat-icon-wrap.blue {
+        background: #fff;
+      }
+      .usecase-section .feat-icon-wrap.red {
+        background: #fff;
+      }
+      .feat-card {
+        background: #fff;
+        border: 1px solid #e2e8f0;
+        border-radius: 14px;
+        padding: 20px 14px;
+        text-align: center;
+        transition: all 0.3s;
+        height: 100%;
+        box-shadow: 0 3px 10px
+          linear-gradient(135deg, #ec4899, #a855f7, #2dd4bf);
+      }
+      .feat-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 24px rgba(37, 99, 235, 0.12);
+        border-color: #5b8fcf;
+      }
+      .feat-icon-wrap {
+        width: 56px;
+        height: 56px;
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 10px;
+        font-size: 26px;
+      }
+      .feat-icon-wrap.blue {
+        background: #dbeafe;
+      }
+      .feat-icon-wrap.red {
+        background: #fee2e2;
+      }
+      .feat-title {
+        font-family: "Anek Bangla", sans-serif;
+        font-size: 16px;
+        font-weight: 700;
+        color: #1e293b;
+        line-height: 1.35;
+        margin-bottom: 4px;
+      }
+      .feat-sub {
+        font-size: 12px;
+        color: #64748b;
+        line-height: 1.4;
+      }
+
+      /* ══ HOW TO USE SECTION (image 2 style — dark navy) ══ */
+      .howto-section {
+        background: var(--blue-900);
+        padding: 50px 16px;
+        position: relative;
+        overflow: hidden;
+      }
+      .howto-section::before {
+        content: "";
+        position: absolute;
+        top: -100px;
+        right: -100px;
+        width: 300px;
+        height: 300px;
+        background: radial-gradient(
+          circle,
+          rgba(37, 99, 235, 0.35),
+          transparent 70%
+        );
+        pointer-events: none;
+      }
+      .howto-section::after {
+        content: "";
+        position: absolute;
+        bottom: -100px;
+        left: -100px;
+        width: 300px;
+        height: 300px;
+        background: radial-gradient(
+          circle,
+          rgba(220, 38, 38, 0.25),
+          transparent 70%
+        );
+        pointer-events: none;
+      }
+      .howto-inner {
+        position: relative;
+        z-index: 2;
+        max-width: 900px;
+        margin: 0 auto;
+      }
+      /* Mobile / tablet single-column timeline */
+      .howto-line {
+        position: relative;
+        padding-left: 44px;
+      }
+      .howto-line::before {
+        content: "";
+        position: absolute;
+        left: 19px;
+        top: 8px;
+        bottom: 8px;
+        width: 2px;
+        background: linear-gradient(180deg, #2563eb, #dc2626);
+      }
+      .howto-step {
+        position: relative;
+        margin-bottom: 26px;
+      }
+      .howto-step:last-child {
+        margin-bottom: 0;
+      }
+      .howto-step .howto-num {
+        position: absolute;
+        left: -44px;
+        top: 0;
+      }
+      .howto-card {
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 12px;
+        padding: 14px 16px;
+      }
+      .howto-card strong {
+        display: block;
+        font-family: "Anek Bangla", sans-serif;
+        font-size: 15px;
+        font-weight: 700;
+        color: #fff;
+        margin-bottom: 4px;
+      }
+      .howto-card span {
+        font-size: 13px;
+        color: #94a3b8;
+        line-height: 1.5;
+      }
+      .howto-num {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: var(--grad-blue);
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 800;
+        font-size: 16px;
+        font-family: "Anek Bangla", sans-serif;
+        box-shadow: 0 0 0 5px rgba(37, 99, 235, 0.18);
+        z-index: 3;
+        flex-shrink: 0;
+      }
+
+      /* Desktop zigzag timeline (matches reference layout) */
+      .howto-timeline {
+        position: relative;
+        max-width: 900px;
+        margin: 0 auto;
+      }
+      .howto-timeline::before {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: 10px;
+        bottom: 10px;
+        width: 2px;
+        background: linear-gradient(180deg, #2563eb, #dc2626);
+        transform: translateX(-50%);
+      }
+      .howto-row {
+        display: grid;
+        grid-template-columns: 1fr 50px 1fr;
+        align-items: center;
+        column-gap: 28px;
+        margin-bottom: 34px;
+        position: relative;
+      }
+      .howto-row:last-child {
+        margin-bottom: 0;
+      }
+      .howto-row .howto-num {
+        margin: 0 auto;
+        position: relative;
+      }
+      .howto-col {
+        min-height: 1px;
+      }
+      .howto-col.right {
+        text-align: left;
+      }
+
+      /* ══ FINAL CTA SECTION ══ */
+      .cta-section {
+        padding: 50px 16px;
+        background: linear-gradient(135deg, #1d4ed8, #2563eb, #dc2626);
+        text-align: center;
+        font-family: "Anek Bangla", sans-serif;
+        position: relative;
+        overflow: hidden;
+      }
+      .cta-h2 {
+        font-size: clamp(1.4rem, 4vw, 2.3rem);
+        font-weight: 800;
+        color: #fff;
+        margin-bottom: 10px;
+        line-height: 1.25;
+      }
+      .cta-sub {
+        font-size: 15px;
+        color: rgba(255, 255, 255, 0.85);
+        margin-bottom: 26px;
+      }
+      .btn-cta-main-white {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        background: #fff;
+        color: var(--blue-700);
+        padding: 15px 28px;
+        border-radius: 12px;
+        font-size: 16px;
+        font-weight: 700;
+        border: none;
+        cursor: pointer;
+        font-family: "Anek Bangla", sans-serif;
+        transition: 0.2s;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+        width: 100%;
+        animation: pulse-ring-white 2.2s infinite;
+      }
+      .btn-cta-main-white:hover {
+        transform: translateY(-2px);
+        color: #1e40af;
+        animation: none;
+      }
+      @keyframes pulse-ring-white {
+        0% {
+          box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.55);
+        }
+        70% {
+          box-shadow: 0 0 0 12px rgba(255, 255, 255, 0);
+        }
+        100% {
+          box-shadow: 0 0 0 0 rgba(255, 255, 255, 0);
+        }
+      }
+      .cta-sub-row-white .btn-wa-outline,
+      .cta-sub-row-white .btn-call-outline {
+        background: rgba(255, 255, 255, 0.08);
+        color: #fff;
+        border-color: rgba(255, 255, 255, 0.5);
+      }
+      .cta-sub-row-white .btn-wa-outline:hover {
+        background: var(--green-wa);
+        border-color: var(--green-wa);
+      }
+      .cta-sub-row-white .btn-call-outline:hover {
+        background: #fff;
+        color: var(--blue-700);
+      }
+
+      /* ══ CHECKOUT ══ */
+      #Checkout {
+        background: #fef9f5;
+        padding: 30px 16px 50px;
+        font-family: "Anek Bangla", sans-serif;
+      }
+      .co-wrap {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+      .co-heading {
+        font-size: 20px;
+        font-weight: 800;
+        color: #1e293b;
+        margin-bottom: 6px;
+      }
+      .co-sub {
+        font-size: 14px;
+        color: #64748b;
+        margin-bottom: 20px;
+      }
+      .co-cart-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 10px;
+        margin-bottom: 24px;
+      }
+
+      /* Tablet */
+      @media (min-width: 768px) {
+        .co-cart-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      /* Laptop & Desktop */
+      @media (min-width: 1024px) {
+        .co-cart-grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+      .co-cart-item {
+        background: #fff;
+        border: 1.5px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 12px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        transition: all 0.2s;
+        cursor: pointer;
+        position: relative;
+      }
+      .co-cart-item.in-cart {
+        border-color: var(--red-500);
+        background: #fef2f2;
+      }
+      .co-cart-item:hover {
+        border-color: var(--blue-500);
+      }
+      .co-cart-cb {
+        width: 18px;
+        height: 18px;
+        accent-color: var(--red-500);
+        flex-shrink: 0;
+        cursor: pointer;
+      }
+      .co-cart-img {
+        width: 64px;
+        height: 64px;
+        object-fit: cover;
+        border-radius: 8px;
+        background: #eff6ff;
+        flex-shrink: 0;
+        border: 1px solid #dbeafe;
+      }
+      .co-cart-body {
+        flex: 1;
+        min-width: 0;
+      }
+      .co-cart-name {
+        font-size: 14px;
+        font-weight: 700;
+        color: #1e293b;
+        margin-bottom: 4px;
+        line-height: 1.2;
+      }
+      .co-cart-sku {
+        font-size: 10px;
+        color: #94a3b8;
+        font-weight: 600;
+        margin-bottom: 4px;
+      }
+      .co-cart-size {
+        display: inline-flex;
+        align-items: center;
+        gap: 3px;
+        background: var(--blue-50);
+        color: var(--blue-700);
+        font-size: 10px;
+        font-weight: 700;
+        padding: 2px 8px;
+        border-radius: 20px;
+        margin-bottom: 4px;
+      }
+      .co-cart-badge {
+        display: none;
+        align-items: center;
+        gap: 3px;
+        background: linear-gradient(135deg, #2563eb, #1d4ed8);
+        color: #fff;
+        font-size: 10px;
+        font-weight: 800;
+        padding: 3px 9px;
+        border-radius: 20px;
+        box-shadow: 0 3px 8px rgba(37, 99, 235, 0.4);
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        z-index: 5;
+      }
+      .co-cart-badge.show {
+        display: inline-flex;
+      }
+      .co-cart-price {
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--red-500);
+      }
+      .co-cart-orig {
+        font-size: 12px;
+        color: #94a3b8;
+        text-decoration: line-through;
+        margin-right: 4px;
+      }
+      .co-cart-qw {
+        display: flex;
+        align-items: center;
+        border: 1px solid #bfdbfe;
+        border-radius: 6px;
+        overflow: hidden;
+        height: 28px;
+        background: #fff;
+        margin-top: 6px;
+        width: 82px;
+        cursor: default;
+      }
+      .co-cart-qb {
+        width: 26px;
+        height: 28px;
+        background: #eff6ff;
+        border: none;
+        cursor: pointer;
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--blue-700);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: background 0.15s;
+      }
+      .co-cart-qb:hover {
+        background: #dbeafe;
+      }
+      .co-cart-qi {
+        width: 30px;
+        height: 28px;
+        border: none;
+        border-left: 1px solid #bfdbfe;
+        border-right: 1px solid #bfdbfe;
+        text-align: center;
+        font-size: 13px;
+        outline: none;
+        color: #1e293b;
+        background: #fff;
+      }
+      .co-cart-right {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 6px;
+        flex-shrink: 0;
+      }
+      .co-cart-total {
+        font-size: 15px;
+        font-weight: 800;
+        color: var(--red-500);
+        white-space: nowrap;
+      }
+      .co-cart-total-label {
+        font-size: 10px;
+        font-weight: 600;
+        color: #94a3b8;
+        white-space: nowrap;
+      }
+
+      .ship-section {
+        background: #fff;
+        padding: 14px;
+        border-radius: 12px;
+        border: 1px solid #e2e8f0;
+        margin-bottom: 16px;
+      }
+      .ship-h {
+        font-size: 16px;
+        font-weight: 700;
+        color: #1e293b;
+        margin-bottom: 10px;
+        padding-bottom: 7px;
+        border-bottom: 1px solid #f1f5f9;
+      }
+      .ship-lbl {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 11px 12px;
+        margin-bottom: 8px;
+        background: #f8fafc;
+        border: 1.5px solid #e2e8f0;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+      .ship-lbl:last-child {
+        margin-bottom: 0;
+      }
+      .ship-lbl.active,
+      .ship-lbl:hover {
+        border-color: var(--blue-500);
+        background: #eff6ff;
+      }
+      .ship-lbl input[type="radio"] {
+        width: 16px;
+        height: 16px;
+        accent-color: var(--blue-500);
+        flex-shrink: 0;
+      }
+      .ship-icon {
+        width: 36px;
+        height: 36px;
+        background: #dbeafe;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        flex-shrink: 0;
+      }
+      .ship-info strong {
+        display: block;
+        font-size: 14px;
+        font-weight: 700;
+        color: #1e293b;
+      }
+      .ship-info span {
+        font-size: 12px;
+        color: #64748b;
+      }
+
+      .cf {
+        margin-bottom: 14px;
+      }
+      .cf label {
+        display: block;
+        font-size: 14px;
+        font-weight: 700;
+        color: #374151;
+        margin-bottom: 5px;
+      }
+      .cf label .r {
+        color: var(--red-500);
+      }
+      .cf input,
+      .cf textarea {
+        width: 100%;
+        padding: 11px 14px;
+        border: 1.5px solid #e2e8f0;
+        border-radius: 10px;
+        font-family: "Anek Bangla", sans-serif;
+        font-size: 15px;
+        outline: none;
+        color: #1e293b;
+        background: #fff;
+        transition: all 0.2s;
+      }
+      .cf input:focus,
+      .cf textarea:focus {
+        border-color: var(--blue-500);
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+      }
+      .cf input.err {
+        border-color: var(--red-500);
+      }
+      .cf .emsg {
+        font-size: 12px;
+        color: var(--red-500);
+        margin-top: 4px;
+        display: none;
+        font-weight: 500;
+      }
+      .cf .emsg.show {
+        display: block;
+      }
+      .cf textarea {
+        resize: vertical;
+        min-height: 68px;
+        font-size: 14px;
+      }
+
+      .ord-lbl {
+        font-size: 17px;
+        font-weight: 800;
+        color: #1e293b;
+        margin-bottom: 12px;
+      }
+      .ord-box {
+        background: #fff;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        overflow: hidden;
+        margin-bottom: 14px;
+      }
+      .otbl {
+        width: 100%;
+        border-collapse: collapse;
+        font-family: "Hind Siliguri", sans-serif;
+      }
+      .otbl thead th {
+        background: #eff6ff;
+        padding: 10px 14px;
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--blue-700);
+        text-align: left;
+        border-bottom: 1px solid #dbeafe;
+      }
+      .otbl thead th:last-child {
+        text-align: right;
+      }
+      .otbl tbody td {
+        padding: 11px 14px;
+        border-bottom: 1px solid #f8fafc;
+        font-size: 14px;
+        color: #334155;
+        vertical-align: middle;
+      }
+      .otbl tbody td:last-child {
+        text-align: right;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+      .otbl .ttl-row th,
+      .otbl .ttl-row td {
+        font-size: 16px;
+        font-weight: 800;
+        color: #1e293b;
+        border-top: 2px solid #e2e8f0;
+        padding-top: 12px;
+      }
+      .otbl .ttl-row td {
+        text-align: right;
+      }
+
+      /* ══ ORDER SUMMARY TABLE — Subtotal / Delivery rows fix ══ */
+      .otbl tfoot tr {
+        border-top: 1px solid #f1f5f9;
+      }
+      .otbl tfoot tr:first-child {
+        border-top: none;
+      }
+      .otbl tfoot td {
+        padding: 12px 14px;
+        font-size: 14px;
+        font-weight: 600;
+        color: #64748b;
+      }
+      .otbl tfoot td:last-child {
+        text-align: right;
+        font-weight: 700;
+        color: #1e293b;
+      }
+      .otbl .ttl-row td {
+        font-size: 16px;
+        font-weight: 800;
+        color: #1e293b;
+        border-top: 2px solid #e2e8f0;
+        padding-top: 14px;
+      }
+      .otbl .ttl-row td:last-child {
+        color: #1e293b;
+      }
+      .dl-area {
+        font-size: 11px;
+        color: #64748b;
+        font-weight: 600;
+      }
+
+      .oi-wrap {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .oi-img {
+        width: 40px;
+        height: 40px;
+        object-fit: cover;
+        border-radius: 6px;
+        background: #eff6ff;
+        border: 1px solid #dbeafe;
+        flex-shrink: 0;
+      }
+      .oi-nm {
+        font-size: 12px;
+        font-weight: 700;
+        color: #1e293b;
+        line-height: 1.3;
+        font-family: "Anek Bangla", sans-serif;
+      }
+      .oi-size {
+        font-size: 10px;
+        font-weight: 600;
+        color: var(--blue-700);
+        margin-top: 2px;
+      }
+      .oi-qty {
+        font-size: 11px;
+        color: #94a3b8;
+        margin-top: 1px;
+      }
+
+      .pay-box {
+        background: #fff;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        overflow: hidden;
+        margin-bottom: 14px;
+      }
+      .pay-hdr {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 14px;
+        border-bottom: 1px solid #f8fafc;
+      }
+      .pay-hdr input {
+        width: 16px;
+        height: 16px;
+        accent-color: var(--red-500);
+      }
+      .pay-hdr span {
+        font-size: 15px;
+        font-weight: 700;
+        color: #1e293b;
+      }
+      .pay-body {
+        padding: 10px 14px;
+        background: #f8fafc;
+        font-size: 13px;
+        color: #64748b;
+      }
+      .co-prv {
+        font-size: 11px;
+        color: #94a3b8;
+        margin-bottom: 14px;
+        line-height: 1.5;
+      }
+      .co-prv a {
+        color: var(--red-500);
+      }
+
+      .co-btn {
+        width: 100%;
+        padding: 15px;
+        font-size: 18px;
+        font-weight: 800;
+        background: linear-gradient(135deg, #dc2626, #b91c1c);
+        color: #fff;
+        border: none;
+        border-radius: 12px;
+        cursor: pointer;
+        font-family: "Anek Bangla", sans-serif;
+        animation: pulse-ring-red 2s infinite;
+        transition: all 0.2s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+      }
+      .co-btn:hover {
+        transform: scale(1.01);
+        animation: none;
+        box-shadow: 0 10px 24px rgba(220, 38, 38, 0.4);
+      }
+      .co-btn:disabled {
+        background: #cbd5e1;
+        color: #94a3b8;
+        cursor: not-allowed;
+        animation: none;
+        box-shadow: none;
+      }
+
+      /* Modal */
+      .vid-modal {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(15, 23, 42, 0.35);
+        backdrop-filter: blur(2px);
+        z-index: 7570;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+        pointer-events: none;
+      }
+      .vid-modal.open {
+        display: flex;
+        pointer-events: auto;
+      }
+      .vid-modal-box {
+        width: 100%;
+        max-width: 800px;
+        background: #000;
+        border-radius: 12px;
+        overflow: visible;
+        position: relative;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        pointer-events: auto;
+      }
+      .vid-modal-box iframe {
+        width: 100%;
+        aspect-ratio: 16/9;
+        display: block;
+        border: none;
+        border-radius: 12px;
+      }
+      .vid-modal-close {
+        position: absolute;
+        top: -16px;
+        right: -16px;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: #fff;
+        color: #1e293b;
+        border: 2px solid #f1f5f9;
+        font-size: 16px;
+        font-weight: 800;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        z-index: 2;
+        transition: 0.2s;
+      }
+      .vid-modal-close:hover {
+        background: #dc2626;
+        color: #fff;
+        transform: scale(1.08);
+      }
+
+      /* ══ ORDER CONFIRMATION MODAL ══ */
+      #order-confirm-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(15, 23, 42, 0.55);
+        z-index: 9999;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+        font-family: "Anek Bangla", sans-serif;
+      }
+      #order-confirm-overlay.open {
+        display: flex;
+      }
+      .oc-modal {
+        width: 100%;
+        max-width: 520px;
+        max-height: 100vh;
+        overflow-y: auto;
+        background: #fff;
+        border-radius: 16px;
+        position: relative;
+        animation: ocPop 0.25s ease;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      }
+      @keyframes ocPop {
+        from {
+          opacity: 0;
+          transform: translateY(12px) scale(0.98);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+      .oc-close {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        border: none;
+        background: rgba(255, 255, 255, 0.55);
+        color: #334155;
+        font-size: 18px;
+        line-height: 1;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 2;
+      }
+      .oc-close:hover {
+        background: rgba(255, 255, 255, 0.85);
+      }
+      .oc-head {
+        background: #eff6ff;
+        padding: 32px 24px 28px;
+        text-align: center;
+        border-radius: 16px 16px 0 0;
+      }
+      .oc-check {
+        width: 64px;
+        height: 64px;
+        margin: 0 auto 14px;
+        border-radius: 50%;
+        background: #16a34a;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .oc-check svg {
+        width: 30px;
+        height: 30px;
+      }
+      .oc-title {
+        font-family: "Anek Bangla", sans-serif;
+        font-size: 26px;
+        font-weight: 800;
+        color: #16a34a;
+        margin: 0 0 2px;
+      }
+      .oc-sub {
+        font-size: 12px;
+        font-weight: 500;
+        color: #15803d;
+        line-height: 1.7;
+        margin: 0;
+      }
+      .oc-body {
+        padding: 16px 18px 0;
+      }
+      .oc-meta {
+        background: #f1f5f9;
+        border-radius: 10px;
+        padding: 14px 16px;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+        margin-bottom: 18px;
+      }
+      .oc-meta div {
+        min-width: 0;
+      }
+      .oc-meta .oc-label {
+        font-size: 11px;
+        color: #64748b;
+        margin-bottom: 3px;
+      }
+      .oc-meta .oc-value {
+        font-size: 12.5px;
+        font-weight: 700;
+        color: #0f172a;
+        word-break: break-word;
+      }
+      .oc-note {
+        font-size: 12.5px;
+        color: #475569;
+        margin-bottom: 16px;
+      }
+      .oc-details {
+        background: #f1f5f9;
+        border-radius: 10px;
+        padding: 16px;
+        margin-bottom: 16px;
+      }
+      .oc-details h4 {
+        font-size: 14px;
+        font-weight: 800;
+        color: #0f172a;
+        margin: 0 0 10px;
+      }
+      .oc-details table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 12.5px;
+      }
+      .oc-details th {
+        text-align: left;
+        font-size: 11px;
+        color: #64748b;
+        font-weight: 600;
+        padding-bottom: 6px;
+        border-bottom: 1px dashed #cbd5e1;
+      }
+      .oc-details th:last-child,
+      .oc-details td:last-child {
+        text-align: right;
+      }
+      .oc-details td {
+        padding: 7px 0;
+        border-bottom: 1px dashed #e2e8f0;
+        color: #334155;
+      }
+      .oc-row-size {
+        font-size: 11px;
+        color: var(--blue-700);
+        font-weight: 600;
+      }
+      .oc-row-sku {
+        font-size: 10px;
+        color: #94a3b8;
+        font-weight: 600;
+      }
+      .oc-details tr:last-child td {
+        border-bottom: none;
+      }
+      .oc-details tr.oc-total-row td {
+        font-weight: 800;
+        color: #0f172a;
+      }
+      .oc-ship-note {
+        color: #94a3b8;
+        font-size: 11px;
+      }
+      .oc-addr {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        background: #f1f5f9;
+        border-radius: 10px;
+        padding: 16px;
+        margin-bottom: 22px;
+      }
+      .oc-addr h5 {
+        font-size: 12.5px;
+        font-weight: 800;
+        color: #0f172a;
+        margin: 0 0 8px;
+      }
+      .oc-addr p {
+        font-size: 12px;
+        color: #475569;
+        line-height: 1.6;
+        margin: 0;
+      }
+      .oc-banner {
+        background: linear-gradient(135deg, #dc2626, #b91c1c);
+        padding: 22px 20px;
+        text-align: center;
+        border-radius: 0 0 16px 16px;
+      }
+      .oc-banner p {
+        color: #fff;
+        font-weight: 700;
+        font-size: 13px;
+        margin: 0 0 14px;
+      }
+      .oc-shop-btn {
+        display: inline-block;
+        background: #fff;
+        color: #dc2626;
+        font-weight: 800;
+        font-size: 13.5px;
+        padding: 10px 26px;
+        border-radius: 8px;
+        text-decoration: none;
+      }
+      .oc-shop-btn:hover {
+        background: #fee2e2;
+      }
+      @media (max-width: 420px) {
+        .oc-meta {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .oc-addr {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .mobile-sticky {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        z-index: 9000;
+        background: #fff;
+        border-top: 1.5px solid #fecaca;
+        padding: 10px 16px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        box-shadow: 0 -4px 20px rgba(220, 38, 38, 0.12);
+      }
+      @media (min-width: 768px) {
+        .mobile-sticky {
+          display: none;
+        }
+      }
+      .mobile-total {
+        font-size: 18px;
+        font-weight: 800;
+        color: #1e293b;
+        flex-shrink: 0;
+      }
+      .mobile-total small {
+        display: block;
+        font-size: 11px;
+        font-weight: 500;
+        color: #64748b;
+      }
+      .mobile-order-btn {
+        flex: 1;
+        padding: 12px;
+        background: linear-gradient(135deg, #dc2626, #b91c1c);
+        color: #fff;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        font-family: "Anek Bangla", sans-serif;
+        font-size: 16px;
+        font-weight: 800;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        transition: all 0.2s;
+        animation: pulse-ring-red 2s infinite;
+      }
+      .mobile-order-btn:disabled {
+        background: #cbd5e1;
+        cursor: not-allowed;
+        animation: none;
+      }
+      @media (min-width: 768px) {
+        body {
+          padding-bottom: 0;
+        }
+      }
+      .saf {
+        color: #16a34a;
+        font-weight: 700;
+      }
+      .sap {
+        color: #475569;
+        font-weight: 500;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ══ URGENCY BAR ══ -->
+    <div class="urgency-bar" id="urgencyBar">
+      <div class="urgency-inner">
+        <span class="urgency-msg"
+          >⚠️ স্টক সীমিত! <strong>বিশেষ অফার চলছে,</strong> এখনই অর্ডার
+          করুন</span
+        >
+        <span class="urgency-timer"
+          >⏱ <span id="ubh">00</span>:<span id="ubm">00</span></span
+        >
+        <a href="#Checkout" class="urgency-btn">অর্ডার করুন →</a>
+      </div>
+      <button
+        type="button"
+        class="urgency-close"
+        aria-label="বন্ধ করুন"
+        onclick="document.getElementById('urgencyBar').style.display = 'none'"
+      >
+        ✕
+      </button>
+    </div>
+
+    <!-- ══ HERO ══ -->
+    <section class="hero">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-12 col-lg-9 text-center">
+            <div class="hero-tag sa">🎉 প্রিমিয়াম কোয়ালিটির কিচেন টুলস</div>
+            <h1 class="hero-h1 sa">
+              রান্নাঘরকে করুন আরও স্মার্ট<br />
+              <span class="grad-text">Smart Kitchen Tools & Accessories</span>
+            </h1>
+            <p class="hero-sub sa">
+              প্রতিদিনের রান্নাকে সহজ, নিরাপদ ও দ্রুত করতে দরকারি সব স্মার্ট
+              কিচেন টুলস<br class="d-none d-sm-block" />
+              — এক জায়গায়, সাশ্রয়ী দামে।
+            </p>
+
+            <div class="hero-timer sa">
+              <span class="timer-label">🔥 অফার শেষ হচ্ছে:</span>
+              <div class="t-box">
+                <span class="t-num" id="th">00</span
+                ><span class="t-lbl">ঘন্টা</span>
+              </div>
+              <span class="t-sep">:</span>
+              <div class="t-box">
+                <span class="t-num" id="tm">00</span
+                ><span class="t-lbl">মিনিট</span>
+              </div>
+              <span class="t-sep">:</span>
+              <div class="t-box">
+                <span class="t-num" id="ts">00</span
+                ><span class="t-lbl">সেকেন্ড</span>
+              </div>
+            </div>
+
+            <div class="cta-group sa">
+              <a href="#Checkout" class="btn-order-main">🛒 এখনই অর্ডার করুন</a>
+              <div class="cta-sub-row">
+                <a
+                  href="https://wa.link/jwi3gl"
+                  target="_blank"
+                  class="btn-wa-outline"
+                >
+                  <svg
+                    width="17"
+                    height="17"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                  >
+                    <path
+                      d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.506.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"
+                    />
+                  </svg>
+                  হোয়াটসঅ্যাপ
+                </a>
+                <a href="tel:09643330000" class="btn-call-outline"
+                  >📞 কল করুন</a
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ TRUST STRIP ══ -->
+    <div class="trust-strip">
+      <div class="trust-item">✅ ১০০% অরিজিনাল</div>
+      <div class="trust-item">🚚 দ্রুত ডেলিভারি</div>
+      <div class="trust-item">💰 Cash on Delivery</div>
+      <div class="trust-item">↩️ Easy Return</div>
+      <div class="trust-item">📞 ২৪/৭ সাপোর্ট</div>
+    </div>
+
+    <!-- ══ PRODUCTS ══ -->
+    <section class="products-section">
+      <div class="container">
+        <div class="sec-title-wrap sa">
+          <div class="sec-label">🎁 আমাদের কালেকশন</div>
+          <h2 class="sec-h2">দরকারি <span>কিচেন টুলস ও অ্যাক্সেসরিজ</span></h2>
+          <p class="sec-desc">
+            প্রতিটি টুল টেকসই ও মানসম্মত উপকরণে তৈরি, প্রতিদিনের রান্নাকে
+            সহজ ও নিরাপদ করতে উপযুক্ত
+          </p>
+        </div>
+
+        <div class="row g-3 g-md-4" id="products-grid"></div>
+
+        <div class="text-center mt-4 sa">
+          <a
+            href="#Checkout"
+            class="btn-order-main"
+            style="display: inline-flex; width: auto; padding: 13px 32px"
+            >🛒 সব পণ্য দেখুন ও অর্ডার করুন ↓</a
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ FEATURES (image 1 style) ══ -->
+    <section class="features-section">
+      <div class="container">
+        <div class="sec-title-wrap sa">
+          <div class="sec-label">⭐ কেন আমাদের কিচেন টুলস?</div>
+          <h2 class="sec-h2">প্রতিটি টুলে <span>বিশেষ বৈশিষ্ট্য</span></h2>
+        </div>
+        <div class="row g-3 g-md-4 justify-content-center mb-4">
+          <div class="col-6 col-md-4 col-lg-3">
+            <div class="feat-card sa">
+              <div class="feat-icon-wrap blue">🛡️</div>
+              <div class="feat-title">টেকসই ও মজবুত গঠন</div>
+              <div class="feat-sub">উন্নতমানের উপকরণে তৈরী, দীর্ঘস্থায়ী</div>
+            </div>
+          </div>
+          <div class="col-6 col-md-4 col-lg-3">
+            <div class="feat-card sa">
+              <div class="feat-icon-wrap red">🔪</div>
+              <div class="feat-title">নিরাপদ ব্যবহার</div>
+              <div class="feat-sub">
+                কাজের সময় হাত ও আঙুল সুরক্ষিত রাখতে ডিজাইন করা
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-md-4 col-lg-3">
+            <div class="feat-card sa">
+              <div class="feat-icon-wrap blue">⚡</div>
+              <div class="feat-title">সময় সাশ্রয়ী</div>
+              <div class="feat-sub">
+                রান্নার কাজ কম সময়ে ও দ্রুত সম্পন্ন করতে সাহায্য করে
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-md-4 col-lg-3">
+            <div class="feat-card sa">
+              <div class="feat-icon-wrap red">🧼</div>
+              <div class="feat-title">সহজে পরিষ্কার করা যায়</div>
+              <div class="feat-sub">
+                ব্যবহারের পর সহজেই ধুয়ে ফেলা যায়
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-md-4 col-lg-3">
+            <div class="feat-card sa">
+              <div class="feat-icon-wrap blue">✨</div>
+              <div class="feat-title">কমপ্যাক্ট ও হালকা</div>
+              <div class="feat-sub">সহজে বহনযোগ্য ও জায়গা কম লাগে</div>
+            </div>
+          </div>
+          <div class="col-6 col-md-4 col-lg-3">
+            <div class="feat-card sa">
+              <div class="feat-icon-wrap red">💧</div>
+              <div class="feat-title">ফুড-সেফ ম্যাটেরিয়াল</div>
+              <div class="feat-sub">স্বাস্থ্যসম্মত ও নিরাপদ উপকরণে তৈরি</div>
+            </div>
+          </div>
+          <div class="col-6 col-md-4 col-lg-3">
+            <div class="feat-card sa">
+              <div class="feat-icon-wrap blue">🤲</div>
+              <div class="feat-title">আরামদায়ক গ্রিপ</div>
+              <div class="feat-sub">দীর্ঘক্ষণ ব্যবহারেও হাতে চাপ কম পড়ে</div>
+            </div>
+          </div>
+          <div class="col-6 col-md-4 col-lg-3">
+            <div class="feat-card sa">
+              <div class="feat-icon-wrap red">🍽️</div>
+              <div class="feat-title">প্রতিদিনের কাজে উপযোগী</div>
+              <div class="feat-sub">রান্নাঘরের নিত্যদিনের কাজ সহজ করে</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cta-group sa">
+          <a href="#Checkout" class="btn-order-main">🛒 এখনই অর্ডার করুন</a>
+          <div class="cta-sub-row">
+            <a
+              href="https://wa.link/jwi3gl"
+              target="_blank"
+              class="btn-wa-outline"
+              ><svg
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+              >
+                <path
+                  d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.506.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"
+                />
+              </svg>
+              হোয়াটসঅ্যাপ</a
+            >
+            <a href="tel:09643330000" class="btn-call-outline">📞 কল করুন</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ USE CASES ══ -->
+    <section class="usecase-section">
+      <div class="container">
+        <div class="sec-title-wrap sa">
+          <div class="sec-label">💡 ব্যবহারের ক্ষেত্র</div>
+          <h2 class="sec-h2">
+            যে সকল ক্ষেত্রে <span>ব্যবহার করতে পারেন</span>
+          </h2>
+        </div>
+        <div class="row g-3 g-md-4 justify-content-center mb-4">
+          <div class="col-6 col-md-4 col-lg-3">
+            <div class="feat-card sa">
+              <div class="feat-icon-wrap blue">🥗</div>
+              <div class="feat-title">সবজি কাটা ও প্রস্তুত করা</div>
+            </div>
+          </div>
+          <div class="col-6 col-md-4 col-lg-3">
+            <div class="feat-card sa">
+              <div class="feat-icon-wrap red">🍳</div>
+              <div class="feat-title">রান্না ও বেকিং</div>
+            </div>
+          </div>
+          <div class="col-6 col-md-4 col-lg-3">
+            <div class="feat-card sa">
+              <div class="feat-icon-wrap blue">🐟</div>
+              <div class="feat-title">মাছ-মাংস প্রসেসিং</div>
+            </div>
+          </div>
+          <div class="col-6 col-md-4 col-lg-3">
+            <div class="feat-card sa">
+              <div class="feat-icon-wrap red">🧴</div>
+              <div class="feat-title">তেল-মসলা ব্যবহার</div>
+            </div>
+          </div>
+          <div class="col-6 col-md-4 col-lg-3">
+            <div class="feat-card sa">
+              <div class="feat-icon-wrap blue">🥘</div>
+              <div class="feat-title">ফুড স্টোরেজ</div>
+            </div>
+          </div>
+          <div class="col-6 col-md-4 col-lg-3">
+            <div class="feat-card sa">
+              <div class="feat-icon-wrap red">🧑‍🍳</div>
+              <div class="feat-title">রান্নাঘরের নিরাপত্তা</div>
+            </div>
+          </div>
+          <div class="col-6 col-md-4 col-lg-3">
+            <div class="feat-card sa">
+              <div class="feat-icon-wrap blue">🏡</div>
+              <div class="feat-title">হোম কিচেন সেটআপ</div>
+            </div>
+          </div>
+          <div class="col-6 col-md-4 col-lg-3">
+            <div class="feat-card sa">
+              <div class="feat-icon-wrap red">🎁</div>
+              <div class="feat-title">গিফট আইটেম</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ FINAL CTA ══ -->
+    <section class="cta-section">
+      <div class="container">
+        <h2 class="cta-h2 sa">
+          আজই অর্ডার করুন!<br />আপনার রান্নাঘরকে করুন আরও স্মার্ট 🎁
+        </h2>
+        <p class="cta-sub sa">
+          সারা বাংলাদেশে দ্রুত ডেলিভারি — Cash on Delivery সুবিধায়
+        </p>
+        <div class="cta-group sa">
+          <a href="#Checkout" class="btn-cta-main-white">🛒 এখনই অর্ডার করুন</a>
+          <div class="cta-sub-row cta-sub-row-white">
+            <a
+              href="https://wa.link/jwi3gl"
+              target="_blank"
+              class="btn-wa-outline"
+              ><svg
+                width="17"
+                height="17"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+              >
+                <path
+                  d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.506.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"
+                />
+              </svg>
+              হোয়াটসঅ্যাপ</a
+            >
+            <a href="tel:09643330000" class="btn-call-outline">📞 কল করুন</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ CHECKOUT ══ -->
+    <div id="Checkout">
+      <div class="co-wrap">
+        <h2 class="co-heading">🛒 Your Products</h2>
+        <p class="co-sub">
+          পছন্দের কিচেন টুলটি সিলেক্ট করুন, তারপর নিচে ফর্ম পূরণ করুন
+        </p>
+
+        <div class="co-cart-grid" id="co-cart-grid"></div>
+
+        <div class="co-cols d-flex flex-column flex-md-row gap-4">
+          <div class="co-left flex-grow-1">
+            <div class="ship-section">
+              <div class="ship-h">🚚 ডেলিভারি এলাকা বেছে নিন</div>
+              <label class="ship-lbl active" id="sl-i">
+                <input
+                  type="radio"
+                  name="ship"
+                  value="in"
+                  checked
+                  onchange="setShip(50, 'in')"
+                />
+                <div class="ship-icon">🏙️</div>
+                <div class="ship-info">
+                  <strong>ঢাকার ভিতরে</strong>
+                </div>
+              </label>
+              <label class="ship-lbl" id="sl-o">
+                <input
+                  type="radio"
+                  name="ship"
+                  value="out"
+                  onchange="setShip(90, 'out')"
+                />
+                <div class="ship-icon">🗺️</div>
+                <div class="ship-info">
+                  <strong>ঢাকার বাহিরে</strong>
+                </div>
+              </label>
+            </div>
+
+            <div class="cf">
+              <label>আপনার নাম লিখুন <span class="r">*</span></label>
+              <input
+                type="text"
+                id="fn"
+                placeholder="Enter your full name"
+                autocomplete="given-name"
+                required
+              />
+              <div class="emsg" id="fe">আপনার সম্পূর্ণ নাম টি প্রয়োজন।</div>
+            </div>
+            <div class="cf">
+              <label>আপনার ফোন নাম্বারটি লিখুন <span class="r">*</span></label>
+              <input
+                type="tel"
+                id="ph"
+                placeholder="01XXXXXXXXX"
+                autocomplete="tel"
+                pattern="^01[3-9]\d{8}$"
+                title="আপনার ১১ সংখ্যার সঠিক ফোন নাম্বারটি প্রয়োজন।"
+              />
+              <div class="emsg" id="pe">
+                আপনার সঠিক ১১ সংখ্যার ফোন নাম্বারটি প্রয়োজন (01XXXXXXXXX)।
+              </div>
+            </div>
+
+            <div class="cf">
+              <label
+                >আপনার সম্পূর্ণ ঠিকানাটি লিখুন <span class="r">*</span></label
+              >
+              <textarea
+                id="ad"
+                placeholder="Enter your full address"
+                autocomplete="street-address"
+                rows="2"
+              ></textarea>
+              <div class="emsg" id="ae">আপনার সম্পূর্ণ ঠিকানাটি প্রয়োজন।</div>
+            </div>
+          </div>
+
+          <div
+            class="co-right"
+            style="width: 100%; max-width: 440px; flex-shrink: 0"
+          >
+            <div class="ord-lbl">📋 অর্ডার সামারি</div>
+            <div class="ord-box">
+              <table class="otbl
+              ">
+                <thead>
+                  <tr>
+                    <th>Product</th>
+                    <th>Subtotal</th>
+                  </tr>
+                </thead>
+                <tbody id="otb"></tbody>
+                <tfoot id="otf">
+                  <tr>
+                    <td>Subtotal</td>
+                    <td>৳<span id="st">0.00</span></td>
+                  </tr>
+                  <tr>
+                    <td id="dl">
+                      Delivery <span class="dl-area">(ঢাকার ভিতরে)</span>
+                    </td>
+                    <td><span id="dc" class="saf">৳50.00</span></td>
+                  </tr>
+                  <tr class="ttl-row">
+                    <td>Total</td>
+                    <td>৳<span id="tt">50.00</span></td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+            <div class="pay-box">
+              <div class="pay-hdr">
+                <input type="radio" checked readonly /><span
+                  >💵 Cash on Delivery</span
+                >
+              </div>
+              <div class="pay-body">ডেলিভারির সময় টাকা পরিশোধ করুন।</div>
+            </div>
+            <p class="co-prv">
+              আপনার তথ্য শুধুমাত্র অর্ডার প্রসেস করার জন্য ব্যবহার করা হবে।
+              <a href="https://www.prodhan.com/privacy-policy"
+                >Privacy Policy</a
+              >
+            </p>
+            <button class="co-btn" id="pb" onclick="placeOrder()">
+              🛒 অর্ডার করুন &nbsp;৳<span id="bt">50.00</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile sticky -->
+    <div class="mobile-sticky">
+      <div class="mobile-total">
+        <small>মোট পরিমাণ</small>৳<span id="mbt">50.00</span>
+      </div>
+      <button class="mobile-order-btn" id="mpb" onclick="placeOrder()">
+        🛒 অর্ডার করুন
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.5"
+        >
+          <line x1="5" y1="12" x2="19" y2="12" />
+          <polyline points="12 5 19 12 12 19" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- ══ ORDER CONFIRMATION MODAL ══ -->
+    <div id="order-confirm-overlay">
+      <div class="oc-modal">
+        <button
+          type="button"
+          class="oc-close"
+          onclick="closeOrderConfirmation()"
+          aria-label="Close"
+        >
+          ✕
+        </button>
+
+        <div class="oc-head">
+          <div class="oc-check">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path
+                d="M5 13l4 4L19 7"
+                stroke="#fff"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </div>
+          <h3 class="oc-title">অভিনন্দন</h3>
+          <p class="oc-sub">আপনার অর্ডারটি সফলভাবে সম্পন্ন হয়েছে। ধন্যবাদ।</p>
+        </div>
+
+        <div class="oc-body">
+          <div class="oc-meta">
+            <div>
+              <div class="oc-label">Order number:</div>
+              <div class="oc-value" id="oc-order-number">—</div>
+            </div>
+            <div>
+              <div class="oc-label">Date:</div>
+              <div class="oc-value" id="oc-order-date">—</div>
+            </div>
+            <div>
+              <div class="oc-label">Total:</div>
+              <div class="oc-value" id="oc-order-total">—</div>
+            </div>
+            <div>
+              <div class="oc-label">Payment method:</div>
+              <div class="oc-value">Cash on delivery</div>
+            </div>
+          </div>
+
+          <p class="oc-note">ডেলিভারির সময় টাকা পরিশোধ করুন।</p>
+
+          <div class="oc-details">
+            <h4>Order details</h4>
+            <table>
+              <thead>
+                <tr>
+                  <th>Product</th>
+                  <th>Total</th>
+                </tr>
+              </thead>
+              <tbody id="oc-order-rows"></tbody>
+              <tbody>
+                <tr>
+                  <td>Subtotal:</td>
+                  <td id="oc-subtotal"></td>
+                </tr>
+                <tr>
+                  <td>Shipping:</td>
+                  <td>
+                    <span id="oc-shipping"></span>
+                    <span class="oc-ship-note" id="oc-shipping-area"></span>
+                  </td>
+                </tr>
+                <tr class="oc-total-row">
+                  <td>Total:</td>
+                  <td id="oc-total"></td>
+                </tr>
+                <tr>
+                  <td>Payment method:</td>
+                  <td>Cash on delivery</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="oc-addr">
+            <div>
+              <h5>Billing address</h5>
+              <p id="oc-billing">—</p>
+            </div>
+            <div>
+              <h5>Phone</h5>
+              <p id="oc-phone">—</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="oc-banner">
+          <p>আমাদের অন্যান্য প্রোডাক্টগুলো দেখতে ভিজিট করুন</p>
+          <a
+            href="https://prodhan.com"
+            target="_blank"
+            rel="noopener"
+            class="oc-shop-btn"
+            >🛍️ শপ দেখুন</a
+          >
+        </div>
+      </div>
+    </div>
+
+    <script>
+      /* ══ PRODUCT DATA & CART LOGIC — Smart Kitchen Tools & Accessories ══ */
+      const PRODS = {
+        1: {
+          sku: "KT1001",
+          name: "Finger Safe Guard",
+          price: 99,
+          size: "Kitchen Safety",
+          img: "https://placehold.co/600x600/eff6ff/1d4ed8?text=Finger+Safe+Guard",
+        },
+        2: {
+          sku: "KT1002",
+          name: "Rotatable Glass Holder",
+          price: 899,
+          size: "Storage",
+          img: "https://placehold.co/600x600/eff6ff/1d4ed8?text=Rotatable+Glass+Holder",
+        },
+        3: {
+          sku: "KT1003",
+          name: "Oil Spray Bottle",
+          price: 399,
+          size: "Cooking Aid",
+          img: "https://placehold.co/600x600/eff6ff/1d4ed8?text=Oil+Spray+Bottle",
+        },
+        4: {
+          sku: "KT1004",
+          name: "Silicone Baking Mat",
+          price: 399,
+          size: "Baking",
+          img: "https://placehold.co/600x600/eff6ff/1d4ed8?text=Silicone+Baking+Mat",
+        },
+        5: {
+          sku: "KT1005",
+          name: "Waterproof Apron",
+          price: 199,
+          size: "Kitchen Wear",
+          img: "https://placehold.co/600x600/eff6ff/1d4ed8?text=Waterproof+Apron",
+        },
+        6: {
+          sku: "KT1006",
+          name: "Egg Box Tray",
+          price: 199,
+          size: "Storage",
+          img: "https://placehold.co/600x600/eff6ff/1d4ed8?text=Egg+Box+Tray",
+        },
+        7: {
+          sku: "KT1007",
+          name: "Masala Box",
+          price: 120,
+          size: "Storage",
+          img: "https://placehold.co/600x600/eff6ff/1d4ed8?text=Masala+Box",
+        },
+        8: {
+          sku: "KT1008",
+          name: "Hand Vegetable Chopper",
+          price: 499,
+          size: "Prep Tool",
+          img: "https://placehold.co/600x600/eff6ff/1d4ed8?text=Vegetable+Chopper",
+        },
+        9: {
+          sku: "KT1009",
+          name: "Fish Cleaner",
+          price: 160,
+          size: "Prep Tool",
+          img: "https://placehold.co/600x600/eff6ff/1d4ed8?text=Fish+Cleaner",
+        },
+        10: {
+          sku: "KT1010",
+          name: "Kitchen Hand Gloves Double Layer",
+          price: 250,
+          size: "Kitchen Safety",
+          img: "https://placehold.co/600x600/eff6ff/1d4ed8?text=Kitchen+Hand+Gloves",
+        },
+        11: {
+          sku: "KT1011",
+          name: "PureFlow 360™ Advanced Faucet Water Purifier",
+          price: 199,
+          orig: 450,
+          size: "Water Purifier",
+          img: "https://placehold.co/600x600/eff6ff/1d4ed8?text=PureFlow+360",
+        },
+        12: {
+          sku: "KT1012",
+          name: "16-in-1 Vegetable Cutter & Slicer",
+          price: 699,
+          orig: 1099,
+          size: "Prep Tool",
+          img: "https://placehold.co/600x600/eff6ff/1d4ed8?text=16-in-1+Vegetable+Cutter",
+        },
+      };
+      /* 16-in-1 Vegetable Cutter & Slicer (id 12) pre-selected by default */
+      let SELECTED = { 12: { qty: 1 } };
+      let shipCost = 50,
+        shipMode = "in";
+
+      /* ══ RENDER PRODUCT GRID & CHECKOUT LIST FROM PRODS (SKU included) ══ */
+      function renderProductGrid() {
+        const grid = document.getElementById("products-grid");
+        let html = "";
+        Object.keys(PRODS).reverse().forEach((id) => {
+          const p = PRODS[id];
+          const isSel = !!SELECTED[id];
+          const savePct = p.orig
+            ? Math.round(((p.orig - p.price) / p.orig) * 100)
+            : null;
+          html += `
+          <div class="col-6 col-md-4 col-lg-3">
+            <div class="prod-card sa${isSel ? " selected" : ""}" id="pcard-${id}">
+              <div class="prod-hot${isSel ? " show" : ""}" id="phot-${id}">🔥 সিলেক্টেড</div>
+              ${savePct ? `<div class="prod-badge">-${savePct}%</div>` : ""}
+              <div class="prod-img-wrap">
+                <img class="prod-img" src="${p.img}" alt="${p.name}" />
+              </div>
+              <div class="prod-body">
+                <h3 class="prod-name">${p.name}</h3>
+                <div class="prod-sku">SKU: ${p.sku}</div>
+                <div class="prod-size">🧰 ${p.size}</div>
+                <div class="prod-price-row">
+                  ${p.orig ? `<span class="prod-orig">৳${p.orig}</span>` : ""}
+                  <span class="prod-sale">৳${p.price}</span>
+                </div>
+                <button class="prod-add-btn${isSel ? " added" : ""}" id="pbtn-${id}" onclick="toggleFromCard(${id})">
+                  <span>${isSel ? "✓ যোগ হয়েছে" : "🛒 কার্টে যোগ করুন"}</span>
+                </button>
+                <div class="prod-qty-ctrl${isSel ? " show" : ""}" id="pqc-${id}">
+                  <button class="prod-qty-btn" onclick="chgQty(${id}, -1)">−</button>
+                  <span class="prod-qty-val" id="pqv-${id}">${isSel ? SELECTED[id].qty : 1}</span>
+                  <button class="prod-qty-btn" onclick="chgQty(${id}, 1)">+</button>
+                </div>
+              </div>
+            </div>
+          </div>`;
+        });
+        grid.innerHTML = html;
+      }
+
+      function renderCheckoutGrid() {
+        const grid = document.getElementById("co-cart-grid");
+        let html = "";
+        Object.keys(PRODS).reverse().forEach((id) => {
+          const p = PRODS[id];
+          const isSel = !!SELECTED[id];
+          const qty = isSel ? SELECTED[id].qty : 1;
+          html += `
+          <div class="co-cart-item${isSel ? " in-cart" : ""}" id="ci-${id}" onclick="cardRowClick(event, ${id})">
+            <input type="checkbox" class="co-cart-cb" id="ccb-${id}" ${isSel ? "checked" : ""} onchange="toggleItem(${id})" />
+            <img class="co-cart-img" src="${p.img}" alt="${p.name}" onerror="this.style.opacity = 0.4" />
+            <div class="co-cart-body">
+              <div class="co-cart-name">${p.name}</div>
+              <div class="co-cart-sku">SKU: ${p.sku}</div>
+              <div class="co-cart-size">🧰 ${p.size}</div>
+              <span class="co-cart-badge${isSel ? " show" : ""}" id="chot-${id}">✓ সিলেক্টেড</span>
+              <div class="co-cart-qw">
+                <button class="co-cart-qb" onclick="chgItemQty(${id}, -1)">−</button>
+                <input type="text" class="co-cart-qi" id="ciq-${id}" value="${qty}" min="1" onchange="renderSummary()" />
+                <button class="co-cart-qb" onclick="chgItemQty(${id}, 1)">+</button>
+              </div>
+            </div>
+            <div class="co-cart-right">
+              <span class="co-cart-total-label">Price</span>
+              <span class="co-cart-total" id="cit-${id}">৳${p.price * qty}</span>
+            </div>
+          </div>`;
+        });
+        grid.innerHTML = html;
+      }
+
+      /* Single source of truth for selecting/deselecting a product.
+       Used by: product-grid add button, checkout checkbox, and click-anywhere-on-card. */
+      function setSelected(id, selected) {
+        const cb = document.getElementById("ccb-" + id);
+        const ci = document.getElementById("ci-" + id);
+        const card = document.getElementById("pcard-" + id);
+        const pbtn = document.getElementById("pbtn-" + id);
+        const phot = document.getElementById("phot-" + id);
+        const chot = document.getElementById("chot-" + id);
+        if (cb) cb.checked = selected;
+        if (selected) {
+          const existingQty =
+            parseInt(document.getElementById("ciq-" + id)?.value) || 1;
+          SELECTED[id] = { qty: existingQty };
+          ci?.classList.add("in-cart");
+          card?.classList.add("selected");
+          phot?.classList.add("show");
+          chot?.classList.add("show");
+          if (pbtn) {
+            pbtn.classList.add("added");
+            const s = pbtn.querySelector("span");
+            if (s) s.textContent = "✓ যোগ হয়েছে";
+          }
+          document.getElementById("pqc-" + id)?.classList.add("show");
+        } else {
+          delete SELECTED[id];
+          ci?.classList.remove("in-cart");
+          card?.classList.remove("selected");
+          phot?.classList.remove("show");
+          chot?.classList.remove("show");
+          if (pbtn) {
+            pbtn.classList.remove("added");
+            const s = pbtn.querySelector("span");
+            if (s) s.textContent = "🛒 কার্টে যোগ করুন";
+          }
+          document.getElementById("pqc-" + id)?.classList.remove("show");
+        }
+        renderSummary();
+      }
+
+      /* Product-grid "কার্টে যোগ করুন" button: toggles this specific product on/off,
+       independent of any other product already in the cart — so multiple tools
+       with their own quantities can be added at the same time. */
+      function toggleFromCard(id) {
+        setSelected(id, !SELECTED[id]);
+      }
+
+      /* Checkout list checkbox */
+      function toggleItem(id) {
+        const cb = document.getElementById("ccb-" + id);
+        setSelected(id, cb.checked);
+      }
+
+      /* Click anywhere on a checkout product row (except the qty stepper) to select/deselect it */
+      function cardRowClick(e, id) {
+        if (e.target.closest(".co-cart-qw")) return;
+        if (e.target.tagName === "INPUT" && e.target.type === "checkbox")
+          return;
+        setSelected(id, !SELECTED[id]);
+      }
+
+      function chgQty(id, d) {
+        if (!SELECTED[id]) return;
+        SELECTED[id].qty = Math.max(1, SELECTED[id].qty + d);
+        document.getElementById("pqv-" + id).textContent = SELECTED[id].qty;
+        document.getElementById("ciq-" + id).value = SELECTED[id].qty;
+        renderSummary();
+      }
+
+      function chgItemQty(id, d) {
+        const el = document.getElementById("ciq-" + id);
+        const v = Math.max(1, (parseInt(el.value) || 1) + d);
+        el.value = v;
+        if (SELECTED[id]) SELECTED[id].qty = v;
+        document.getElementById("pqv-" + id) &&
+          (document.getElementById("pqv-" + id).textContent = v);
+        const p = PRODS[id];
+        document.getElementById("cit-" + id).textContent =
+          "৳" + (p.price * v).toFixed(0);
+        renderSummary();
+      }
+
+      function setShip(cost, mode) {
+        shipCost = cost;
+        shipMode = mode;
+        document
+          .getElementById("sl-i")
+          .classList.toggle("active", mode === "in");
+        document
+          .getElementById("sl-o")
+          .classList.toggle("active", mode === "out");
+        renderSummary();
+      }
+
+      function fmt(n) {
+        return n.toFixed(2);
+      }
+
+      function renderSummary() {
+        const tb = document.getElementById("otb");
+        const ids = Object.keys(SELECTED);
+        let sub = 0,
+          rows = "";
+        ids.forEach((id) => {
+          const p = PRODS[id];
+          const qty = parseInt(document.getElementById("ciq-" + id).value) || 1;
+          if (SELECTED[id]) SELECTED[id].qty = qty;
+          const ln = p.price * qty;
+          sub += ln;
+          rows += `<tr><td><div class="oi-wrap"><img class="oi-img" src="${p.img}" onerror="this.style.opacity=.3"/><div><div class="oi-nm">${p.name}</div><div class="oi-size">🧰 ${p.size} · SKU: ${p.sku}</div><div class="oi-qty">× ${qty}</div></div></div></td><td>৳${fmt(ln)}</td></tr>`;
+          document.getElementById("cit-" + id).textContent =
+            "৳" + ln.toFixed(0);
+        });
+        if (!ids.length)
+          rows =
+            '<tr><td colspan="2" style="text-align:center;padding:20px;color:#94a3b8;font-size:14px">পণ্য সিলেক্ট করুন</td></tr>';
+        tb.innerHTML = rows;
+        const tot = sub + shipCost;
+        document.getElementById("st").textContent = fmt(sub);
+        document.getElementById("dc").innerHTML =
+          shipMode === "in"
+            ? `<span class="saf">৳${fmt(shipCost)}</span>`
+            : `<span class="sap">৳${fmt(shipCost)}</span>`;
+        document.getElementById("dl").innerHTML =
+          shipMode === "in"
+            ? 'Delivery <span class="dl-area">(ঢাকার ভিতরে)</span>'
+            : 'Delivery <span class="dl-area">(ঢাকার বাহিরে)</span>';
+        document.getElementById("tt").textContent = fmt(tot);
+        document.getElementById("bt").textContent = fmt(tot);
+        document.getElementById("mbt").textContent = fmt(tot);
+      }
+
+      /* ══ ORDER CONFIRMATION MODAL LOGIC ══ */
+      function showOrderConfirmation(order) {
+        document.getElementById("oc-order-number").textContent =
+          "#" + order.number;
+        document.getElementById("oc-order-date").textContent =
+          order.date.toLocaleDateString("en-US", {
+            year: "numeric",
+            month: "long",
+            day: "numeric",
+          });
+        document.getElementById("oc-order-total").textContent =
+          "৳" + fmt(order.total);
+
+        document.getElementById("oc-order-rows").innerHTML = order.items
+          .map(
+            (it) => `
+          <tr>
+            <td>${it.name} <span class="oc-row-size">(🧰 ${it.size})</span> <span class="oc-row-sku">SKU: ${it.sku}</span> × ${it.qty}</td>
+            <td>৳${fmt(it.price * it.qty)}</td>
+          </tr>`,
+          )
+          .join("");
+
+        document.getElementById("oc-subtotal").textContent =
+          "৳" + fmt(order.subtotal);
+        document.getElementById("oc-shipping").textContent =
+          "৳" + fmt(order.shipping);
+        document.getElementById("oc-shipping-area").textContent =
+          "via " + order.shippingLabel;
+        document.getElementById("oc-total").textContent =
+          "৳" + fmt(order.total);
+
+        document.getElementById("oc-billing").innerHTML =
+          `${order.name}<br>${order.address}<br>${order.area}`;
+        document.getElementById("oc-phone").textContent = order.phone;
+
+        document.getElementById("order-confirm-overlay").classList.add("open");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeOrderConfirmation() {
+        document
+          .getElementById("order-confirm-overlay")
+          .classList.remove("open");
+        document.body.style.overflow = "";
+      }
+
+      document
+        .getElementById("order-confirm-overlay")
+        .addEventListener("click", (e) => {
+          if (e.target.id === "order-confirm-overlay") {
+            closeOrderConfirmation();
+          }
+        });
+
+      function placeOrder() {
+        let ok = true;
+        const phonePattern = /^01[3-9]\d{8}$/;
+        [
+          { id: "fn", e: "fe" },
+          { id: "ph", e: "pe" },
+          { id: "ad", e: "ae" },
+        ].forEach((f) => {
+          const el = document.getElementById(f.id),
+            em = document.getElementById(f.e);
+          const val = el.value.trim();
+
+          if (!val) {
+            el.classList.add("err");
+            em.classList.add("show");
+            ok = false;
+          } else if (f.id === "ph" && !phonePattern.test(val)) {
+            el.classList.add("err");
+            em.classList.add("show");
+            ok = false;
+          } else {
+            el.classList.remove("err");
+            em.classList.remove("show");
+          }
+        });
+        if (!ok) {
+          document
+            .querySelector("#fn")
+            .scrollIntoView({ behavior: "smooth", block: "center" });
+          return;
+        }
+        if (!Object.keys(SELECTED).length) {
+          alert("অন্তত একটি পণ্য সিলেক্ট করুন।");
+          return;
+        }
+        const items = Object.keys(SELECTED).map((id) => {
+          const qty = parseInt(document.getElementById("ciq-" + id).value) || 1;
+          return {
+            sku: PRODS[id].sku,
+            name: PRODS[id].name,
+            qty,
+            price: PRODS[id].price,
+            size: PRODS[id].size,
+          };
+        });
+        const subtotal = items.reduce((s, it) => s + it.price * it.qty, 0);
+        const orderData = {
+          number: Math.floor(30000 + Math.random() * 20000),
+          date: new Date(),
+          name: document.getElementById("fn").value.trim(),
+          phone: document.getElementById("ph").value.trim(),
+          address: document.getElementById("ad").value.trim(),
+          area: shipMode === "in" ? "ঢাকার ভিতরে" : "ঢাকার বাহিরে",
+          shippingLabel: shipMode === "in" ? "ঢাকার ভিতরে" : "ঢাকার বাহিরে",
+          items,
+          subtotal,
+          shipping: shipCost,
+          total: subtotal + shipCost,
+        };
+        try {
+          sessionStorage.setItem("mili_order", JSON.stringify(orderData));
+        } catch (e) {}
+        const btn = document.getElementById("pb");
+        const mbtn = document.getElementById("mpb");
+        btn.textContent = "⏳ প্রসেস হচ্ছে...";
+        btn.disabled = true;
+        btn.style.animation = "none";
+        mbtn.textContent = "⏳ প্রসেস হচ্ছে...";
+        mbtn.disabled = true;
+        setTimeout(() => {
+          btn.innerHTML =
+            '🛒 অর্ডার করুন &nbsp;৳<span id="bt">' +
+            fmt(orderData.total) +
+            "</span>";
+          btn.disabled = false;
+          btn.style.animation = "";
+          mbtn.innerHTML =
+            '🛒 অর্ডার করুন <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" /></svg>';
+          mbtn.disabled = false;
+          showOrderConfirmation(orderData);
+        }, 900);
+      }
+
+      ["fn", "ph", "ad"].forEach((id, i) => {
+        document.getElementById(id)?.addEventListener("input", function () {
+          const val = this.value.trim();
+          const isValid =
+            id === "ph" ? /^01[3-9]\d{8}$/.test(val) : val.length > 0;
+          if (isValid) {
+            this.classList.remove("err");
+            document
+              .getElementById(["fe", "pe", "ae"][i])
+              ?.classList.remove("show");
+          }
+        });
+      });
+
+      renderProductGrid();
+      renderCheckoutGrid();
+      renderSummary();
+
+      /* ══ TIMERS — wrapped so any storage/browser quirk here can never break the cart above ══ */
+      try {
+        (function () {
+          const K = "kitchenTimer_v2";
+          function ge() {
+            let v = null;
+            try {
+              v = localStorage.getItem(K);
+            } catch (e) {}
+            const n = Date.now();
+            if (v && +v > n) return +v;
+            const t =
+              n +
+              (Math.floor(Math.random() * 3) + 1) * 3500000 +
+              Math.random() * 1800000;
+            try {
+              localStorage.setItem(K, t);
+            } catch (e) {}
+            return t;
+          }
+          function pad(n) {
+            return String(n).padStart(2, "0");
+          }
+          function tick() {
+            let r = ge() - Date.now();
+            if (r < 0) {
+              try {
+                localStorage.removeItem(K);
+              } catch (e) {}
+              r = ge() - Date.now();
+            }
+            const set = (id, val) => {
+              const el = document.getElementById(id);
+              if (el) el.textContent = val;
+            };
+            set("th", pad(Math.floor(r / 3500000) % 24));
+            set("tm", pad(Math.floor(r / 50000) % 50));
+            set("ts", pad(Math.floor(r / 1000) % 50));
+            set("ubh", pad(Math.floor(r / 50000) % 50));
+            set("ubm", pad(Math.floor(r / 1000) % 50));
+          }
+          setInterval(tick, 1000);
+          tick();
+        })();
+      } catch (e) {}
+
+      /* ══ SCROLL ANIMATE — wrapped + feature-detected so older/limited browsers still show content ══ */
+      try {
+        if ("IntersectionObserver" in window) {
+          const io = new IntersectionObserver(
+            (es) => {
+              es.forEach((e) => {
+                if (e.isIntersecting) {
+                  e.target.classList.add("vis");
+                  io.unobserve(e.target);
+                }
+              });
+            },
+            { threshold: 0.1, rootMargin: "0px 0px -30px 0px" },
+          );
+          document.querySelectorAll(".sa").forEach((el) => io.observe(el));
+          setTimeout(() => {
+            document.querySelectorAll(".sa:not(.vis)").forEach((el) => {
+              if (el.getBoundingClientRect().top < window.innerHeight)
+                el.classList.add("vis");
+            });
+          }, 80);
+        } else {
+          document
+            .querySelectorAll(".sa")
+            .forEach((el) => el.classList.add("vis"));
+        }
+      } catch (e) {
+        document
+          .querySelectorAll(".sa")
+          .forEach((el) => el.classList.add("vis"));
+      }
+    </script>
+  </body>
+</html>
