@@ -357,8 +357,6 @@
         .hero-h1 {
           font-size: 1.4rem;
         }
-
-        
       }
       .hero-h1 .grad-text {
         background: linear-gradient(135deg, #f97316, #fbbf24, #0fc78a);
@@ -376,46 +374,46 @@
         font-weight: 500;
       }
       .hero-freeship {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background: #db0c0c;
-  backdrop-filter: blur(6px);
-  border: 1.5px solid rgba(255, 255, 255, 0.35);
-  padding: 8px 18px;
-  border-radius: 50px;
-  margin-bottom: 20px;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
-}
-.hero-freeship-icon {
-  font-size: 20px;
-}
-.hero-freeship-text {
-  font-size: clamp(20px, 3.6vw, 18px);
-  font-weight: 700;
-  color: #fff;
-}
-.hero-freeship-text .hl {
-  color: #fbe524;
-  font-weight: 800;
-}
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: #db0c0c;
+        backdrop-filter: blur(6px);
+        border: 1.5px solid rgba(255, 255, 255, 0.35);
+        padding: 8px 18px;
+        border-radius: 50px;
+        margin-bottom: 20px;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+      }
+      .hero-freeship-icon {
+        font-size: 20px;
+      }
+      .hero-freeship-text {
+        font-size: clamp(20px, 3.6vw, 18px);
+        font-weight: 700;
+        color: #fff;
+      }
+      .hero-freeship-text .hl {
+        color: #fbe524;
+        font-weight: 800;
+      }
 
-@media (max-width: 576px) {
-  .hero-freeship {
-    padding: 7px 12px;
-    gap: 6px;
-    max-width: 94%;
-  }
-  .hero-freeship-icon {
-    font-size: 16px;
-  }
-  .hero-freeship-text {
-    font-size: 13px;
-    white-space: normal;
-    line-height: 1.4;
-    text-align: left;
-  }
-}
+      @media (max-width: 576px) {
+        .hero-freeship {
+          padding: 7px 12px;
+          gap: 6px;
+          max-width: 94%;
+        }
+        .hero-freeship-icon {
+          font-size: 16px;
+        }
+        .hero-freeship-text {
+          font-size: 13px;
+          white-space: normal;
+          line-height: 1.4;
+          text-align: left;
+        }
+      }
 
       .hero-price {
         display: flex;
@@ -816,9 +814,10 @@
         z-index: 2;
       }
 
-      @media (hover: none) {
+      @media (max-width: 576px) {
         .prod-gallery-hint {
           opacity: 0;
+          display: none;
         }
         .prod-img-wrap {
           position: relative;
@@ -1709,33 +1708,32 @@
         margin-top: 1px;
       }
       .oi-img-wrap {
-  position: relative;
-  flex-shrink: 0;
-}
-.oi-remove {
-  position: absolute;
-  top: -6px;
-  left: -6px;
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  background: #fee2e2;
-  color: #dc2626;
-  border: 2px solid #fff;
-  font-size: 11px;
-  font-weight: 800;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: 0.2s;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
-}
-.oi-remove:hover {
-  background: #dc2626;
-  color: #fff;
-}
-
+        position: relative;
+        flex-shrink: 0;
+      }
+      .oi-remove {
+        position: absolute;
+        top: -6px;
+        left: -6px;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: #fee2e2;
+        color: #dc2626;
+        border: 2px solid #fff;
+        font-size: 11px;
+        font-weight: 800;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: 0.2s;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+      }
+      .oi-remove:hover {
+        background: #dc2626;
+        color: #fff;
+      }
 
       .pay-box {
         background: #fff;
@@ -2302,9 +2300,9 @@
     <div class="urgency-bar" id="urgencyBar">
       <div class="urgency-inner">
         <span class="urgency-msg"
-  >⚠️ স্টক সীমিত! ৫টি প্রোডাক্টে <strong>ফ্রি ডেলিভারি!🚚</strong></span
->
-        
+          >⚠️ স্টক সীমিত! ৫টি প্রোডাক্টে <strong>ফ্রি ডেলিভারি!🚚</strong></span
+        >
+
         <span class="urgency-timer"
           >⏱ <span id="ubh">00</span>:<span id="ubm">00</span></span
         >
@@ -2337,8 +2335,12 @@
             </p> -->
 
             <div class="hero-freeship sa">
-  <span class="hero-freeship-icon">🚚</span><span class="hero-freeship-text">যেকোনো ৫টি প্রোডাক্ট অর্ডারে <span class="hl">ডেলিভারি চার্জ ফ্রি!</span> 🎉</span>
-</div>
+              <span class="hero-freeship-icon">🚚</span
+              ><span class="hero-freeship-text"
+                >যেকোনো ৫টি প্রোডাক্ট অর্ডারে
+                <span class="hl">ডেলিভারি চার্জ ফ্রি!</span> 🎉</span
+              >
+            </div>
 
             <div class="hero-timer sa">
               <span class="timer-label">🔥 অফার শেষ হচ্ছে:</span>
@@ -3312,7 +3314,7 @@
           totalQty += qty;
           const ln = p.price * qty;
           sub += ln;
-rows += `<tr><td><div class="oi-wrap"><div class="oi-img-wrap"><img class="oi-img" src="${p.img}" onerror="this.style.opacity=.3"/><button type="button" class="oi-remove" onclick="setSelected(${id}, false)" aria-label="Remove">✕</button></div><div><div class="oi-nm">${p.name}</div><div class="oi-size">🧰 ${p.size} · SKU: ${p.sku}</div><div class="oi-qty">× ${qty}</div></div></div></td><td>৳${fmt(ln)}</td></tr>`;
+          rows += `<tr><td><div class="oi-wrap"><div class="oi-img-wrap"><img class="oi-img" src="${p.img}" onerror="this.style.opacity=.3"/><button type="button" class="oi-remove" onclick="setSelected(${id}, false)" aria-label="Remove">✕</button></div><div><div class="oi-nm">${p.name}</div><div class="oi-size">🧰 ${p.size} · SKU: ${p.sku}</div><div class="oi-qty">× ${qty}</div></div></div></td><td>৳${fmt(ln)}</td></tr>`;
           document.getElementById("cit-" + id).textContent =
             "৳" + ln.toFixed(0);
         });
