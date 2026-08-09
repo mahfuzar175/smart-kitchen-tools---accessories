@@ -19,7 +19,7 @@
       href="https://storage.biddabari.online/biddabari-bucket/uploads/all/4PCgKQGv93MGiJXMIdyMFGboRpRR2GV8YNam0JIE.webp"
     />
     <style>
-            *,
+      *,
       *::before,
       *::after {
         box-sizing: border-box;
@@ -263,11 +263,8 @@
         content: "";
         position: absolute;
         inset: 0;
-        background-image: linear-gradient(
-            180deg,
-            rgba(2, 44, 34, 0.6),
-            rgba(2, 44, 34, 0.45)
-          ),
+        background-image:
+          linear-gradient(180deg, rgba(2, 44, 34, 0.6), rgba(2, 44, 34, 0.45)),
           url(smart_kitchen_asset/hero3.webp);
         background-repeat: no-repeat;
         background-attachment: fixed;
@@ -691,11 +688,113 @@
         display: block;
       }
       .prod-img-wrap {
+        position: relative;
         width: 100%;
         aspect-ratio: 1/1;
         overflow: hidden;
         background: #ecfdf5;
         cursor: pointer;
+      }
+      .prod-gallery-hint {
+        position: absolute;
+        inset: 0;
+        background: rgba(2, 44, 34, 0.35);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        transition: opacity 0.25s;
+        pointer-events: none;
+      }
+      .prod-img-wrap:hover .prod-gallery-hint {
+        opacity: 1;
+      }
+      .prod-gallery-icon {
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.95);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      }
+      .prod-gallery-hint {
+        position: absolute;
+        inset: 0;
+        background: rgba(2, 44, 34, 0.4);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        opacity: 0;
+        transition: opacity 0.25s;
+        pointer-events: none;
+      }
+      .prod-img-wrap:hover .prod-gallery-hint {
+        opacity: 1;
+      }
+      .prod-gallery-icon {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.95);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      }
+      .prod-gallery-text {
+        color: #fff;
+        font-size: 12px;
+        font-weight: 700;
+        background: rgba(15, 23, 42, 0.55);
+        padding: 4px 10px;
+        border-radius: 20px;
+        white-space: nowrap;
+      }
+      .prod-gallery-count {
+        position: absolute;
+        bottom: 8px;
+        right: 8px;
+        background: rgba(15, 23, 42, 0.72);
+        color: #fff;
+        font-size: 11px;
+        font-weight: 700;
+        padding: 3px 8px;
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        gap: 3px;
+        z-index: 2;
+      }
+
+      @media (hover: none) {
+        .prod-gallery-hint {
+          opacity: 0;
+        }
+        .prod-img-wrap {
+          position: relative;
+        }
+        .prod-img-wrap::after {
+          content: "🔍";
+          position: absolute;
+          top: 8px;
+          right: 8px;
+          width: 30px;
+          height: 30px;
+          border-radius: 50%;
+          background: rgba(255, 255, 255, 0.9);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 14px;
+          box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+          z-index: 2;
+        }
       }
       .prod-img {
         width: 100%;
@@ -1997,6 +2096,132 @@
         font-weight: 500;
       }
 
+      /* ══ PRODUCT GALLERY MODAL ══ */
+      .gallery-modal {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(15, 23, 42, 0.75);
+        z-index: 9500;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+      }
+      .gallery-modal.open {
+        display: flex;
+      }
+      .gallery-box {
+        width: 100%;
+        max-width: 520px;
+        background: #fff;
+        border-radius: 16px;
+        overflow: hidden;
+        position: relative;
+        animation: ocPop 0.25s ease;
+      }
+      .gallery-close {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        border: none;
+        background: rgba(255, 255, 255, 0.9);
+        color: #1e293b;
+        font-size: 18px;
+        font-weight: 800;
+        cursor: pointer;
+        z-index: 5;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .gallery-close:hover {
+        background: #fff;
+      }
+      .gallery-slider {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 1/1;
+        background: #ecfdf5;
+        overflow: hidden;
+      }
+      .gallery-track {
+        display: flex;
+        height: 100%;
+        transition: transform 0.35s ease;
+      }
+      .gallery-slide {
+        min-width: 100%;
+        height: 100%;
+        flex-shrink: 0;
+      }
+      .gallery-slide img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .gallery-nav {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.92);
+        border: none;
+        font-size: 20px;
+        font-weight: 800;
+        color: #1e293b;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 4;
+        transition: 0.2s;
+      }
+      .gallery-nav:hover {
+        background: #fff;
+        transform: translateY(-50%) scale(1.08);
+      }
+      .gallery-prev {
+        left: 10px;
+      }
+      .gallery-next {
+        right: 10px;
+      }
+      .gallery-dots {
+        display: flex;
+        justify-content: center;
+        gap: 6px;
+        padding: 12px;
+      }
+      .gallery-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #cbd5e1;
+        cursor: pointer;
+        transition: 0.2s;
+        border: none;
+        padding: 0;
+      }
+      .gallery-dot.active {
+        background: var(--blue-500);
+        width: 20px;
+        border-radius: 4px;
+      }
+      .gallery-info {
+        padding: 0 16px 16px;
+        text-align: center;
+      }
+      .gallery-info .g-name {
+        font-family: "Anek Bangla", sans-serif;
+        font-size: 15px;
+        font-weight: 700;
+        color: #1e293b;
+      }
     </style>
   </head>
   <body>
@@ -2467,6 +2692,41 @@
       </button>
     </div>
 
+    <!-- ══ PRODUCT GALLERY MODAL ══ -->
+    <div class="gallery-modal" id="gallery-modal">
+      <div class="gallery-box">
+        <button
+          type="button"
+          class="gallery-close"
+          onclick="closeGallery()"
+          aria-label="Close"
+        >
+          ✕
+        </button>
+        <div class="gallery-slider">
+          <button
+            type="button"
+            class="gallery-nav gallery-prev"
+            onclick="gallerySlide(-1)"
+          >
+            ‹
+          </button>
+          <div class="gallery-track" id="gallery-track"></div>
+          <button
+            type="button"
+            class="gallery-nav gallery-next"
+            onclick="gallerySlide(1)"
+          >
+            ›
+          </button>
+        </div>
+        <div class="gallery-dots" id="gallery-dots"></div>
+        <div class="gallery-info">
+          <div class="g-name" id="gallery-name"></div>
+        </div>
+      </div>
+    </div>
+
     <!-- ══ ORDER CONFIRMATION MODAL ══ -->
     <div id="order-confirm-overlay">
       <div class="oc-modal">
@@ -2579,93 +2839,167 @@
     <script>
       /* ══ PRODUCT DATA & CART LOGIC — Smart Kitchen Tools & Accessories ══ */
       const PRODS = {
-        1: {
-          sku: "KT1012",
-          name: "16-in-1 Vegetable Cutter & Slicer",
-          price: 699,
-          orig: 1099,
-          size: "Prep Tool",
-          img: "smart_kitchen_asset/Vegetable_Cutter4.webp",
-        },
-        2: {
-          sku: "KT1011",
-          name: "PureFlow 360™ Advanced Faucet Water Purifier",
-          price: 199,
-          orig: 450,
-          size: "Water Purifier",
-          img: "smart_kitchen_asset/PureFlow 360™_Advanced_Faucet_Water_Filter.webp",
-        },
-        3: {
-          sku: "KT1010",
-          name: "Kitchen Hand Gloves Double Layer",
-          price: 250,
-          size: "Kitchen Safety",
-          img: "smart_kitchen_asset/Kitchen_Hand_Gloves_Double_Layer.webp",
-        },
-        4: {
-          sku: "KT1009",
-          name: "Fish Cleaner",
-          price: 160,
-          size: "Prep Tool",
-          img: "smart_kitchen_asset/Fish_Cleaner3.webp",
-        },
-        5: {
-          sku: "KT1008",
-          name: "Hand Vegetable Chopper",
-          price: 499,
-          size: "Prep Tool",
-          img: "smart_kitchen_asset/Hand_Vegetable_Chopper.webp",
-        },
-        6: {
-          sku: "KT1007",
-          name: "Masala Box",
-          price: 120,
-          size: "Storage",
-          img: "smart_kitchen_asset/Masala_Box.webp",
-        },
-        7: {
-          sku: "KT1006",
-          name: "Egg Box Tray",
-          price: 199,
-          size: "Storage",
-          img: "smart_kitchen_asset/Egg_Box_Tray.webp",
-        },
-        8: {
-          sku: "KT1005",
-          name: "Waterproof Apron",
-          price: 199,
-          size: "Kitchen Wear",
-          img: "smart_kitchen_asset/Waterproof_Apron2.webp",
-        },
-        9: {
-          sku: "KT1004",
-          name: "Silicone Baking Mat",
-          price: 399,
-          size: "Baking",
-          img: "smart_kitchen_asset/Silicone_Baking_Mat.webp",
-        },
-        10: {
-          sku: "KT1003",
-          name: "Oil Spray Bottle",
-          price: 399,
-          size: "Cooking Aid",
-          img: "smart_kitchen_asset/Oil_Spray_Bottle2.webp",
-        },
-        11: {
-          sku: "KT1002",
-          name: "Rotatable Glass Holder",
-          price: 899,
-          size: "Storage",
-          img: "smart_kitchen_asset/Rotatable_Glass_Holder2.webp",
-        },
-        12: {
-          sku: "KT1001",
-          name: "Finger Safe Guard",
-          price: 99,
-          size: "Kitchen Safety",
-          img: "smart_kitchen_asset/Finger_Safe_Guard.webp",
-        },
-      };
+  1: {
+    sku: "KT1007",
+    name: "Egg Box Tray",
+    price: 199,
+    size: "Storage",
+    img: "https://storage.biddabari.online/biddabari-bucket/uploads/all/prodhan_asset/smart_kitchen_asset/Egg_Box_Tray.webp",
+    images: [
+      "https://storage.biddabari.online/biddabari-bucket/uploads/all/prodhan_asset/smart_kitchen_asset/Egg_Box_Tray.webp",
+      "https://storage.biddabari.online/biddabari-bucket/uploads/all/prodhan_asset/smart_kitchen_asset/Egg_Box_Tray2.webp",
+      "https://storage.biddabari.online/biddabari-bucket/uploads/all/prodhan_asset/smart_kitchen_asset/Egg_Box_Tray3.webp",
+
+    ],
+  },
+
+  2: {
+    sku: "KT1006",
+    name: "Masala Box",
+    price: 120,
+    size: "Storage",
+    img: "https://storage.biddabari.online/biddabari-bucket/uploads/all/prodhan_asset/smart_kitchen_asset/Masala_Box.webp",
+    images: [
+      "https://storage.biddabari.online/biddabari-bucket/uploads/all/prodhan_asset/smart_kitchen_asset/Masala_Box.webp",
+      "https://storage.biddabari.online/biddabari-bucket/uploads/all/prodhan_asset/smart_kitchen_asset/Masala_Box2.webp",
+
+    ],
+  },
+
+  3: {
+    sku: "KT1001",
+    name: "Finger Safe Guard",
+    price: 99,
+    size: "Kitchen Safety",
+    img: "https://storage.biddabari.online/biddabari-bucket/uploads/all/prodhan_asset/smart_kitchen_asset/Finger_Safe_Guard.webp",
+    images: [
+      "https://storage.biddabari.online/biddabari-bucket/uploads/all/prodhan_asset/smart_kitchen_asset/Finger_Safe_Guard.webp",
+
+    ],
+  },
+
+  4: {
+    sku: "KT1009",
+    name: "Fish Cleaner",
+    price: 160,
+    size: "Prep Tool",
+    img: "https://storage.biddabari.online/biddabari-bucket/uploads/all/prodhan_asset/smart_kitchen_asset/Fish_Cleaner3.webp",
+    images: [
+      "https://storage.biddabari.online/biddabari-bucket/uploads/all/prodhan_asset/smart_kitchen_asset/Fish_Cleaner3.webp",
+      "https://storage.biddabari.online/biddabari-bucket/uploads/all/prodhan_asset/smart_kitchen_asset/Fish_Cleaner2.webp",
+
+    ],
+  },
+
+  5: {
+    sku: "KT1010",
+    name: "Kitchen Hand Gloves Double Layer",
+    price: 250,
+    size: "Kitchen Safety",
+    img: "https://storage.biddabari.online/biddabari-bucket/uploads/all/prodhan_asset/smart_kitchen_asset/Kitchen_Hand_Gloves_Double_Layer.webp",
+    images: [
+      "https://storage.biddabari.online/biddabari-bucket/uploads/all/prodhan_asset/smart_kitchen_asset/Kitchen_Hand_Gloves_Double_Layer.webp",
+      "https://storage.biddabari.online/biddabari-bucket/uploads/all/prodhan_asset/smart_kitchen_asset/Kitchen_Hand_Gloves_Double_Layer2.webp",
+      "https://storage.biddabari.online/biddabari-bucket/uploads/all/prodhan_asset/smart_kitchen_asset/Kitchen_Hand_Gloves_Double_Layer3.webp",
+
+    ],
+  },
+
+  6: {
+    sku: "KT1005",
+    name: "Waterproof Apron",
+    price: 199,
+    size: "Kitchen Wear",
+    img: "https://storage.biddabari.online/biddabari-bucket/uploads/all/prodhan_asset/smart_kitchen_asset/Waterproof_Apron2.webp",
+    images: [
+      "https://storage.biddabari.online/biddabari-bucket/uploads/all/prodhan_asset/smart_kitchen_asset/Waterproof_Apron2.webp",
+      "https://storage.biddabari.online/biddabari-bucket/uploads/all/prodhan_asset/smart_kitchen_asset/Waterproof_Apron.webp",
+
+    ],
+  },
+
+  7: {
+    sku: "KT1008",
+    name: "Hand Vegetable Chopper",
+    price: 499,
+    size: "Prep Tool",
+    img: "https://storage.biddabari.online/biddabari-bucket/uploads/all/prodhan_asset/smart_kitchen_asset/Hand_Vegetable_Chopper.webp",
+    images: [
+      "https://storage.biddabari.online/biddabari-bucket/uploads/all/prodhan_asset/smart_kitchen_asset/Hand_Vegetable_Chopper.webp",
+      "https://storage.biddabari.online/biddabari-bucket/uploads/all/prodhan_asset/smart_kitchen_asset/Hand_Vegetable_Chopper2.webp",
+      "https://storage.biddabari.online/biddabari-bucket/uploads/all/prodhan_asset/smart_kitchen_asset/Hand_Vegetable_Chopper3.webp",
+      "https://storage.biddabari.online/biddabari-bucket/uploads/all/prodhan_asset/smart_kitchen_asset/Hand_Vegetable_Chopper4.webp",
+
+    ],
+  },
+
+  8: {
+    sku: "KT1003",
+    name: "Oil Spray Bottle",
+    price: 399,
+    size: "Cooking Aid",
+    img: "https://storage.biddabari.online/biddabari-bucket/uploads/all/prodhan_asset/smart_kitchen_asset/Oil_Spray_Bottle2.webp",
+    images: [
+      "https://storage.biddabari.online/biddabari-bucket/uploads/all/prodhan_asset/smart_kitchen_asset/Oil_Spray_Bottle2.webp",
+      "https://storage.biddabari.online/biddabari-bucket/uploads/all/prodhan_asset/smart_kitchen_asset/Oil_Spray_Bottle .webp",
+
+    ],
+  },
+
+  9: {
+    sku: "KT1004",
+    name: "Silicone Baking Mat",
+    price: 399,
+    size: "Baking",
+    img: "https://storage.biddabari.online/biddabari-bucket/uploads/all/prodhan_asset/smart_kitchen_asset/Silicone_Baking_Mat.webp",
+    images: [
+      "https://storage.biddabari.online/biddabari-bucket/uploads/all/prodhan_asset/smart_kitchen_asset/Silicone_Baking_Mat.webp",
+      "https://storage.biddabari.online/biddabari-bucket/uploads/all/prodhan_asset/smart_kitchen_asset/Silicone_Baking_Mat2.webp",
+
+    ],
+  },
+
+  10: {
+    sku: "KT1002",
+    name: "Rotatable Glass Holder",
+    price: 899,
+    size: "Storage",
+    img: "https://storage.biddabari.online/biddabari-bucket/uploads/all/prodhan_asset/smart_kitchen_asset/Rotatable_Glass_Holder2.webp",
+    images: [
+      "https://storage.biddabari.online/biddabari-bucket/uploads/all/prodhan_asset/smart_kitchen_asset/Rotatable_Glass_Holder2.webp",
+      "https://storage.biddabari.online/biddabari-bucket/uploads/all/prodhan_asset/smart_kitchen_asset/Rotatable_Glass_Holder1.webp",
+
+    ],
+  },
+
+  11: {
+    sku: "KT1011",
+    name: "PureFlow 360™ Advanced Faucet Water Purifier",
+    price: 199,
+    // orig: 450,
+    size: "Water Purifier",
+    img: "https://storage.biddabari.online/biddabari-bucket/uploads/all/prodhan_asset/smart_kitchen_asset/PureFlow 360™_Advanced_Faucet_Water_Filter.webp",
+    images: [
+      "https://storage.biddabari.online/biddabari-bucket/uploads/all/prodhan_asset/smart_kitchen_asset/PureFlow 360™_Advanced_Faucet_Water_Filter.webp",
+      "https://storage.biddabari.online/biddabari-bucket/uploads/all/prodhan_asset/smart_kitchen_asset/PureFlow 360™_Advanced_Faucet_Water_Filter2.webp",
+
+    ],
+  },
+
+  12: {
+    sku: "KT1012",
+    name: "16-in-1 Vegetable Cutter & Slicer",
+    price: 699,
+    size: "Prep Tool",
+    img: "https://storage.biddabari.online/biddabari-bucket/uploads/all/prodhan_asset/smart_kitchen_asset/Vegetable_Cutter4.webp",
+    images: [
+      "https://storage.biddabari.online/biddabari-bucket/uploads/all/prodhan_asset/smart_kitchen_asset/Vegetable_Cutter4.webp",
+      "https://storage.biddabari.online/biddabari-bucket/uploads/all/prodhan_asset/smart_kitchen_asset/Vegetable_Cutter2.webp",
+      "https://storage.biddabari.online/biddabari-bucket/uploads/all/prodhan_asset/smart_kitchen_asset/Vegetable_Cutter3.webp",
+      "https://storage.biddabari.online/biddabari-bucket/uploads/all/prodhan_asset/smart_kitchen_asset/Vegetable_Cutter.webp",
+    ],
+  },
+};
       /* Single source of truth for product order — both the collection grid
        ("আমাদের কালেকশন") and the checkout list ("Your Products") map from
        this same array, so they always stay in sync. */
@@ -2691,9 +3025,18 @@
             <div class="prod-card sa${isSel ? " selected" : ""}" id="pcard-${id}">
               <div class="prod-hot${isSel ? " show" : ""}" id="phot-${id}">🔥 সিলেক্টেড</div>
               ${savePct ? `<div class="prod-badge">-${savePct}%</div>` : ""}
-              <div class="prod-img-wrap">
-                <img class="prod-img" src="${p.img}" alt="${p.name}" />
-              </div>
+              <div class="prod-img-wrap" onclick="openGallery(${id})">
+  <img class="prod-img" src="${p.img}" alt="${p.name}" />
+  <div class="prod-gallery-hint">
+  <div class="prod-gallery-icon">🔍</div>
+  <span class="prod-gallery-text">${p.images && p.images.length > 1 ? "আরও ছবি দেখতে ক্লিক করুন" : "বড় করে দেখতে ক্লিক করুন"}</span>
+</div>
+  ${
+    p.images && p.images.length > 1
+      ? `<div class="prod-gallery-count"> ${p.images.length}</div>`
+      : ""
+  }
+</div>
               <div class="prod-body">
                 <h3 class="prod-name">${p.name}</h3>
                 <div class="prod-sku">SKU: ${p.sku}</div>
@@ -3035,6 +3378,80 @@
       renderProductGrid();
       renderCheckoutGrid();
       renderSummary();
+
+      /* ══ PRODUCT GALLERY MODAL LOGIC ══ */
+      let galleryImages = [];
+      let galleryIndex = 0;
+
+      function openGallery(id) {
+        const p = PRODS[id];
+        galleryImages = p.images && p.images.length ? p.images : [p.img];
+        galleryIndex = 0;
+        document.getElementById("gallery-name").textContent = p.name;
+        renderGalleryTrack();
+        document.getElementById("gallery-modal").classList.add("open");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeGallery() {
+        document.getElementById("gallery-modal").classList.remove("open");
+        document.body.style.overflow = "";
+      }
+
+      function renderGalleryTrack() {
+        const track = document.getElementById("gallery-track");
+        track.innerHTML = galleryImages
+          .map(
+            (src) =>
+              `<div class="gallery-slide"><img src="${src}" alt="" onerror="this.style.opacity=.3" /></div>`,
+          )
+          .join("");
+        track.style.transform = `translateX(-${galleryIndex * 100}%)`;
+
+        const dots = document.getElementById("gallery-dots");
+        dots.innerHTML = galleryImages
+          .map(
+            (_, i) =>
+              `<button type="button" class="gallery-dot${i === galleryIndex ? " active" : ""}" onclick="gallerySlideTo(${i})"></button>`,
+          )
+          .join("");
+
+        const multi = galleryImages.length > 1;
+        document.querySelector(".gallery-prev").style.display = multi
+          ? "flex"
+          : "none";
+        document.querySelector(".gallery-next").style.display = multi
+          ? "flex"
+          : "none";
+        document.getElementById("gallery-dots").style.display = multi
+          ? "flex"
+          : "none";
+      }
+
+      function gallerySlide(dir) {
+        galleryIndex =
+          (galleryIndex + dir + galleryImages.length) % galleryImages.length;
+        updateGalleryPosition();
+      }
+
+      function gallerySlideTo(i) {
+        galleryIndex = i;
+        updateGalleryPosition();
+      }
+
+      function updateGalleryPosition() {
+        document.getElementById("gallery-track").style.transform =
+          `translateX(-${galleryIndex * 100}%)`;
+        document.querySelectorAll(".gallery-dot").forEach((d, i) => {
+          d.classList.toggle("active", i === galleryIndex);
+        });
+      }
+
+      document
+        .getElementById("gallery-modal")
+        .addEventListener("click", (e) => {
+          if (e.target.id === "gallery-modal") closeGallery();
+        });
 
       /* ══ TIMERS — wrapped so any storage/browser quirk here can never break the cart above ══ */
       try {
