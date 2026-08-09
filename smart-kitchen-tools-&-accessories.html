@@ -255,7 +255,7 @@
       .hero {
         position: relative;
         overflow: hidden;
-        min-height: 65vh;
+        min-height: 50vh;
         padding: 70px 16px 60px;
         font-family: "Anek Bangla", sans-serif;
       }
@@ -265,7 +265,7 @@
         inset: 0;
         background-image:
           linear-gradient(180deg, rgba(2, 44, 34, 0.6), rgba(2, 44, 34, 0.45)),
-          url(smart_kitchen_asset/hero3.webp);
+          url(https://storage.biddabari.online/biddabari-bucket/uploads/all/prodhan_asset/smart_kitchen_asset/hero3.webp);
         background-repeat: no-repeat;
         background-attachment: fixed;
         background-position: center;
@@ -357,6 +357,8 @@
         .hero-h1 {
           font-size: 1.4rem;
         }
+
+        
       }
       .hero-h1 .grad-text {
         background: linear-gradient(135deg, #f97316, #fbbf24, #10b981);
@@ -373,6 +375,48 @@
         line-height: 1.55;
         font-weight: 500;
       }
+      .hero-freeship {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #db0c0c;
+  backdrop-filter: blur(6px);
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  padding: 8px 18px;
+  border-radius: 50px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+.hero-freeship-icon {
+  font-size: 20px;
+}
+.hero-freeship-text {
+  font-size: clamp(20px, 3.6vw, 18px);
+  font-weight: 700;
+  color: #fff;
+}
+.hero-freeship-text .hl {
+  color: #fbe524;
+  font-weight: 800;
+}
+
+@media (max-width: 576px) {
+  .hero-freeship {
+    padding: 7px 12px;
+    gap: 6px;
+    max-width: 94%;
+  }
+  .hero-freeship-icon {
+    font-size: 16px;
+  }
+  .hero-freeship-text {
+    font-size: 13px;
+    white-space: normal;
+    line-height: 1.4;
+    text-align: left;
+  }
+}
+
       .hero-price {
         display: flex;
         align-items: baseline;
@@ -1664,6 +1708,34 @@
         color: #94a3b8;
         margin-top: 1px;
       }
+      .oi-img-wrap {
+  position: relative;
+  flex-shrink: 0;
+}
+.oi-remove {
+  position: absolute;
+  top: -6px;
+  left: -6px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fee2e2;
+  color: #dc2626;
+  border: 2px solid #fff;
+  font-size: 11px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: 0.2s;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+.oi-remove:hover {
+  background: #dc2626;
+  color: #fff;
+}
+
 
       .pay-box {
         background: #fff;
@@ -1703,6 +1775,7 @@
       }
       .co-prv a {
         color: var(--red-500);
+        text-decoration: underline;
       }
 
       .co-btn {
@@ -2229,13 +2302,13 @@
     <div class="urgency-bar" id="urgencyBar">
       <div class="urgency-inner">
         <span class="urgency-msg"
-          >⚠️ স্টক সীমিত! <strong>বিশেষ অফার চলছে,</strong> এখনই অর্ডার
-          করুন</span
-        >
+  >🎉 স্টক সীমিত! ৫টি প্রোডাক্টে <strong>ফ্রি ডেলিভারি!🚚</strong></span
+>
+        
         <span class="urgency-timer"
           >⏱ <span id="ubh">00</span>:<span id="ubm">00</span></span
         >
-        <a href="#Checkout" class="urgency-btn">অর্ডার করুন →</a>
+        <a href="#Checkout" class="urgency-btn">অর্ডার করুন এখনই→</a>
       </div>
       <button
         type="button"
@@ -2257,11 +2330,15 @@
               রান্নাঘরকে করুন আরও স্মার্ট<br />
               <span class="grad-text">Smart Kitchen Tools & Accessories</span>
             </h1>
-            <p class="hero-sub sa">
+            <!-- <p class="hero-sub sa">
               প্রতিদিনের রান্নাকে সহজ, নিরাপদ ও দ্রুত করতে দরকারি সব স্মার্ট
               কিচেন টুলস<br class="d-none d-sm-block" />
               — এক জায়গায়, সাশ্রয়ী দামে।
-            </p>
+            </p> -->
+
+            <div class="hero-freeship sa">
+  <span class="hero-freeship-icon">🚚</span><span class="hero-freeship-text">যেকোনো ৫টি প্রোডাক্ট অর্ডারে <span class="hl">ডেলিভারি চার্জ ফ্রি!</span> 🎉</span>
+</div>
 
             <div class="hero-timer sa">
               <span class="timer-label">🔥 অফার শেষ হচ্ছে:</span>
@@ -2377,8 +2454,8 @@
     <section class="features-section">
       <div class="container">
         <div class="sec-title-wrap sa">
-          <div class="sec-label">⭐ কেন আমাদের কিচেন টুলস?</div>
-          <h2 class="sec-h2">প্রতিটি টুলে <span>বিশেষ বৈশিষ্ট্য</span></h2>
+          <div class="sec-label">⭐ কোয়ালিটি প্রমিজ</div>
+          <h2 class="sec-h2">মানসম্মত টুলস, <span>নিশ্চিত ভরসা</span></h2>
         </div>
         <div class="row g-3 g-md-4 justify-content-center mb-4">
           <div class="col-6 col-md-4 col-lg-3">
@@ -2566,7 +2643,7 @@
                   name="ship"
                   value="in"
                   checked
-                  onchange="setShip(50, 'in')"
+                  onchange="setShip(60, 'in')"
                 />
                 <div class="ship-icon">🏙️</div>
                 <div class="ship-info">
@@ -2578,7 +2655,7 @@
                   type="radio"
                   name="ship"
                   value="out"
-                  onchange="setShip(90, 'out')"
+                  onchange="setShip(110, 'out')"
                 />
                 <div class="ship-icon">🗺️</div>
                 <div class="ship-info">
@@ -2650,11 +2727,11 @@
                     <td id="dl">
                       Delivery <span class="dl-area">(ঢাকার ভিতরে)</span>
                     </td>
-                    <td><span id="dc" class="saf">৳50.00</span></td>
+                    <td><span id="dc" class="saf">৳60.00</span></td>
                   </tr>
                   <tr class="ttl-row">
                     <td>Total</td>
-                    <td>৳<span id="tt">50.00</span></td>
+                    <td>৳<span id="tt">60.00</span></td>
                   </tr>
                 </tfoot>
               </table>
@@ -2687,7 +2764,7 @@
                   d="M8.5,19A1.5,1.5,0,1,0,10,20.5,1.5,1.5,0,0,0,8.5,19ZM19,16H7a1,1,0,0,1,0-2h8.49121A3.0132,3.0132,0,0,0,18.376,11.82422L19.96143,6.2749A1.00009,1.00009,0,0,0,19,5H6.73907A3.00666,3.00666,0,0,0,3.92139,3H3A1,1,0,0,0,3,5h.92139a1.00459,1.00459,0,0,1,.96142.7251l.15552.54474.00024.00506L6.6792,12.01709A3.00006,3.00006,0,0,0,7,18H19a1,1,0,0,0,0-2ZM17.67432,7l-1.2212,4.27441A1.00458,1.00458,0,0,1,15.49121,12H8.75439l-.25494-.89221L7.32642,7ZM16.5,19A1.5,1.5,0,1,0,18,20.5,1.5,1.5,0,0,0,16.5,19Z"
                 />
               </svg>
-              অর্ডার করুন &nbsp;৳<span id="bt">50.00</span>
+              অর্ডার করুন &nbsp;৳<span id="bt">60.00</span>
             </button>
           </div>
         </div>
@@ -2697,7 +2774,7 @@
     <!-- Mobile sticky -->
     <div class="mobile-sticky">
       <div class="mobile-total">
-        <small>মোট পরিমাণ</small>৳<span id="mbt">50.00</span>
+        <small>মোট পরিমাণ</small>৳<span id="mbt">60.00</span>
       </div>
       <button class="mobile-order-btn" id="mpb" onclick="placeOrder()">
         <svg
@@ -2876,7 +2953,7 @@
       /* ══ PRODUCT DATA & CART LOGIC — Smart Kitchen Tools & Accessories ══ */
       const PRODS = {
         1: {
-          sku: "KT1007",
+          sku: "EB005",
           name: "Egg Box Tray",
           price: 199,
           size: "Storage",
@@ -2889,7 +2966,7 @@
         },
 
         2: {
-          sku: "KT1006",
+          sku: "MB004",
           name: "Masala Box",
           price: 120,
           size: "Storage",
@@ -2901,7 +2978,7 @@
         },
 
         3: {
-          sku: "KT1001",
+          sku: "FSG10",
           name: "Finger Safe Guard",
           price: 99,
           size: "Kitchen Safety",
@@ -2913,7 +2990,7 @@
         },
 
         4: {
-          sku: "KT1009",
+          sku: "FC002",
           name: "Fish Cleaner",
           price: 160,
           size: "Prep Tool",
@@ -2925,7 +3002,7 @@
         },
 
         5: {
-          sku: "KT1010",
+          sku: "HG001",
           name: "Kitchen Hand Gloves Double Layer",
           price: 250,
           size: "Kitchen Safety",
@@ -2938,7 +3015,7 @@
         },
 
         6: {
-          sku: "KT1005",
+          sku: "WA009",
           name: "Waterproof Apron",
           price: 199,
           size: "Kitchen Wear",
@@ -2950,7 +3027,7 @@
         },
 
         7: {
-          sku: "KT1008",
+          sku: "HV003",
           name: "Hand Vegetable Chopper",
           price: 499,
           size: "Prep Tool",
@@ -2964,7 +3041,7 @@
         },
 
         8: {
-          sku: "KT1003",
+          sku: " OSB007",
           name: "Oil Spray Bottle",
           price: 399,
           size: "Cooking Aid",
@@ -2976,7 +3053,7 @@
         },
 
         9: {
-          sku: "KT1004",
+          sku: "BM006",
           name: "Silicone Baking Mat",
           price: 399,
           size: "Baking",
@@ -2988,7 +3065,7 @@
         },
 
         10: {
-          sku: "KT1002",
+          sku: "GS008",
           name: "Rotatable Glass Holder",
           price: 899,
           size: "Storage",
@@ -3000,7 +3077,7 @@
         },
 
         11: {
-          sku: "KT1011",
+          sku: "WT0016",
           name: "PureFlow 360™ Advanced Faucet Water Purifier",
           price: 199,
           // orig: 450,
@@ -3013,7 +3090,7 @@
         },
 
         12: {
-          sku: "KT1012",
+          sku: "1187",
           name: "16-in-1 Vegetable Cutter & Slicer",
           price: 699,
           size: "Prep Tool",
@@ -3033,7 +3110,7 @@
 
       /* 16-in-1 Vegetable Cutter & Slicer (id 1) pre-selected by default */
       let SELECTED = { 1: { qty: 1 } };
-      let shipCost = 50,
+      let shipCost = 60,
         shipMode = "in";
 
       /* ══ FREE DELIVERY THRESHOLD ══
@@ -3235,7 +3312,7 @@
           totalQty += qty;
           const ln = p.price * qty;
           sub += ln;
-          rows += `<tr><td><div class="oi-wrap"><img class="oi-img" src="${p.img}" onerror="this.style.opacity=.3"/><div><div class="oi-nm">${p.name}</div><div class="oi-size">🧰 ${p.size} · SKU: ${p.sku}</div><div class="oi-qty">× ${qty}</div></div></div></td><td>৳${fmt(ln)}</td></tr>`;
+rows += `<tr><td><div class="oi-wrap"><div class="oi-img-wrap"><img class="oi-img" src="${p.img}" onerror="this.style.opacity=.3"/><button type="button" class="oi-remove" onclick="setSelected(${id}, false)" aria-label="Remove">✕</button></div><div><div class="oi-nm">${p.name}</div><div class="oi-size">🧰 ${p.size} · SKU: ${p.sku}</div><div class="oi-qty">× ${qty}</div></div></div></td><td>৳${fmt(ln)}</td></tr>`;
           document.getElementById("cit-" + id).textContent =
             "৳" + ln.toFixed(0);
         });
