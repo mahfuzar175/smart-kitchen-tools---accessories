@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="bn">
   <head>
@@ -20,7 +19,7 @@
       href="https://storage.biddabari.online/biddabari-bucket/uploads/all/4PCgKQGv93MGiJXMIdyMFGboRpRR2GV8YNam0JIE.webp"
     />
     <style>
-      *,
+            *,
       *::before,
       *::after {
         box-sizing: border-box;
@@ -44,18 +43,17 @@
         font-family: "Anek Bangla", sans-serif;
       }
 
-      /* ══ VARIABLES — RED & BLUE THEME ══ */
+      /* ══ VARIABLES — EMERALD & AMBER THEME ══ */
       :root {
-        --blue-500: #2563eb;
-        --blue-700: #1d4ed8;
-        --blue-800: #1e3a8a;
-        --blue-900: #0b1638;
-        --blue-50: #eff6ff;
-        --red-500: #ef4444;
-        --red-500: #dc2626;
-        --red-700: #b91c1c;
+        --blue-500: #059669;
+        --blue-700: #047857;
+        --blue-800: #065f46;
+        --blue-900: #022c22;
+        --blue-50: #ecfdf5;
+        --red-500: #f97316;
+        --red-700: #c2410c;
         --green-wa: #25d366;
-        --grad-blue: linear-gradient(135deg, #2563eb, #1d4ed8);
+        --grad-blue: linear-gradient(135deg, #10b981, #047857);
         --grad-hero: #fef9f5;
       }
 
@@ -79,24 +77,24 @@
       }
       @keyframes pulse-ring-blue {
         0% {
-          box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.4);
+          box-shadow: 0 0 0 0 rgba(5, 150, 105, 0.4);
         }
         70% {
-          box-shadow: 0 0 0 12px rgba(37, 99, 235, 0);
+          box-shadow: 0 0 0 12px rgba(5, 150, 105, 0);
         }
         100% {
-          box-shadow: 0 0 0 0 rgba(37, 99, 235, 0);
+          box-shadow: 0 0 0 0 rgba(5, 150, 105, 0);
         }
       }
       @keyframes pulse-ring-red {
         0% {
-          box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.45);
+          box-shadow: 0 0 0 0 rgba(234, 88, 12, 0.45);
         }
         70% {
-          box-shadow: 0 0 0 10px rgba(220, 38, 38, 0);
+          box-shadow: 0 0 0 10px rgba(234, 88, 12, 0);
         }
         100% {
-          box-shadow: 0 0 0 0 rgba(220, 38, 38, 0);
+          box-shadow: 0 0 0 0 rgba(234, 88, 12, 0);
         }
       }
       @keyframes star-twinkle {
@@ -123,15 +121,15 @@
         animation: float 3s ease-in-out infinite;
       }
 
-      /* ══ URGENCY BAR (RED) — identical on all devices ══ */
+      /* ══ URGENCY BAR (AMBER) — identical on all devices ══ */
       .urgency-bar {
         background: linear-gradient(
           90deg,
-          #b91c1c,
-          #dc2626,
-          #ef4444,
-          #dc2626,
-          #b91c1c
+          #c2410c,
+          #ea580c,
+          #f97316,
+          #ea580c,
+          #c2410c
         );
         background-size: 300% 100%;
         animation: shimmer 4s linear infinite;
@@ -177,7 +175,7 @@
       }
       .urgency-btn {
         background: #fff;
-        color: #b91c1c;
+        color: #c2410c;
         padding: 8px 18px;
         border-radius: 20px;
         font-weight: 800;
@@ -192,14 +190,14 @@
       }
       .urgency-btn:hover {
         transform: translateY(-1px);
-        color: #991b1b;
+        color: #9a3412;
       }
       .urgency-close {
         width: 20px;
         height: 20px;
         border-radius: 50%;
         background: rgba(255, 255, 255, 0.9);
-        color: #b91c1c;
+        color: #c2410c;
         border: none;
         font-size: 11px;
         font-weight: 800;
@@ -265,12 +263,17 @@
         content: "";
         position: absolute;
         inset: 0;
-        background-image: url(https://storage.biddabari.online/biddabari-bucket/uploads/all/double-layer-mug-asset/Header_Banner_PC.webp);
+        background-image: linear-gradient(
+            180deg,
+            rgba(2, 44, 34, 0.6),
+            rgba(2, 44, 34, 0.45)
+          ),
+          url(smart_kitchen_asset/hero3.webp);
         background-repeat: no-repeat;
         background-attachment: fixed;
         background-position: center;
         background-size: cover;
-        opacity: 0.9;
+        opacity: 1;
         z-index: -1;
       }
       .hero-deco {
@@ -285,14 +288,14 @@
         left: -80px;
         width: 300px;
         height: 300px;
-        background: #bfdbfe;
+        background: #a7f3d0;
       }
       .hero-deco-2 {
         bottom: -50px;
         right: -50px;
         width: 340px;
         height: 340px;
-        background: #fecaca;
+        background: #fed7aa;
       }
       .toy-float {
         position: absolute;
@@ -306,7 +309,7 @@
       @media (max-width: 576px) {
         .hero {
           position: relative;
-          background-image: url(https://storage.biddabari.online/biddabari-bucket/uploads/all/double-layer-mug-asset/Header_Banner_Mobile.webp);
+          background-image: url(smart_kitchen_asset/hero.webp);
           background-repeat: no-repeat;
           background-position: center;
           background-size: cover;
@@ -319,7 +322,11 @@
           position: absolute;
           inset: 0;
           overflow: hidden;
-          background: rgba(128, 125, 125, 0.349);
+          background: linear-gradient(
+            180deg,
+            rgba(2, 44, 34, 0.65),
+            rgba(2, 44, 34, 0.5)
+          );
           z-index: -1;
         }
       }
@@ -339,14 +346,15 @@
         font-size: 13px;
         font-weight: 700;
         margin-bottom: 14px;
-        box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+        box-shadow: 0 4px 12px rgba(5, 150, 105, 0.3);
       }
       .hero-h1 {
         font-size: clamp(1.7rem, 6vw, 3rem);
         font-weight: 800;
         line-height: 1.15;
         margin-bottom: 10px;
-        color: #1e293b;
+        color: #fff;
+        text-shadow: 0 2px 14px rgba(0, 0, 0, 0.4);
       }
       @media (max-width: 576px) {
         .hero-h1 {
@@ -354,7 +362,7 @@
         }
       }
       .hero-h1 .grad-text {
-        background: linear-gradient(135deg, #eb328e, #903ae0, #1619db);
+        background: linear-gradient(135deg, #f97316, #fbbf24, #10b981);
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
         background-clip: text;
@@ -362,7 +370,8 @@
       }
       .hero-sub {
         font-size: clamp(14px, 3vw, 17px);
-        color: #364355;
+        color: rgba(255, 255, 255, 0.92);
+        text-shadow: 0 1px 8px rgba(0, 0, 0, 0.35);
         margin-bottom: 18px;
         line-height: 1.55;
         font-weight: 500;
@@ -440,11 +449,11 @@
       .timer-label {
         font-size: 12px;
         font-weight: 700;
-        color: #b91c1c;
-        background: #fef2f2;
+        color: #c2410c;
+        background: #fff7ed;
         padding: 4px 10px;
         border-radius: 50px;
-        border: 1px solid #fecaca;
+        border: 1px solid #fed7aa;
         animation: pulse-ring-red 2s infinite;
       }
       .t-box {
@@ -453,7 +462,7 @@
         align-items: center;
         justify-content: center;
         background: #fff;
-        border: 1.5px solid #bfdbfe;
+        border: 1.5px solid #a7f3d0;
         border-radius: 10px;
         width: 54px;
         height: 54px;
@@ -475,7 +484,7 @@
       .t-sep {
         font-size: 21px;
         font-weight: 800;
-        color: #93c5fd;
+        color: #6ee7b7;
         margin-top: -8px;
         animation: star-twinkle 1s infinite;
       }
@@ -494,7 +503,7 @@
         align-items: center;
         justify-content: center;
         gap: 8px;
-        background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+        background: linear-gradient(135deg, #10b981, #047857);
         color: #fff;
         padding: 15px 24px;
         border-radius: 12px;
@@ -503,7 +512,7 @@
         border: none;
         cursor: pointer;
         font-family: "Anek Bangla", sans-serif;
-        box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+        box-shadow: 0 4px 12px rgba(5, 150, 105, 0.25);
         transition: 0.2s;
         width: 100%;
         letter-spacing: 0.2px;
@@ -511,7 +520,7 @@
       }
       .btn-order-main:hover {
         transform: translateY(-2px);
-        box-shadow: 0 8px 20px rgba(37, 99, 235, 0.35);
+        box-shadow: 0 8px 20px rgba(5, 150, 105, 0.35);
         color: #fff;
         animation: none;
       }
@@ -589,13 +598,13 @@
         font-size: 13px;
         font-weight: 700;
         margin-bottom: 10px;
-        border: 1px solid #bfdbfe;
+        border: 1px solid #a7f3d0;
         font-family: "Anek Bangla", sans-serif;
       }
       .sec-label.on-dark {
         background: rgba(255, 255, 255, 0.08);
-        color: #93c5fd;
-        border-color: rgba(147, 197, 253, 0.3);
+        color: #6ee7b7;
+        border-color: rgba(110, 231, 183, 0.3);
       }
       .sec-h2 {
         font-family: "Anek Bangla", sans-serif;
@@ -606,7 +615,7 @@
         margin-bottom: 8px;
       }
       .sec-h2 span {
-        background: linear-gradient(135deg, #ec4899, #a855f7, #6366f1);
+        background: linear-gradient(135deg, #f97316, #fbbf24, #059669);
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
         background-clip: text;
@@ -649,33 +658,33 @@
       }
       .prod-card.selected {
         border-color: var(--red-500);
-        box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.12);
+        box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.12);
       }
       .prod-badge {
         position: absolute;
         top: 10px;
         left: 10px;
         z-index: 5;
-        background: linear-gradient(135deg, #dc2626, #b91c1c);
+        background: linear-gradient(135deg, #ea580c, #c2410c);
         color: #fff;
         padding: 3px 9px;
         border-radius: 20px;
         font-size: 11px;
         font-weight: 800;
-        box-shadow: 0 3px 8px rgba(220, 38, 38, 0.4);
+        box-shadow: 0 3px 8px rgba(234, 88, 12, 0.4);
       }
       .prod-hot {
         position: absolute;
         top: 10px;
         right: 10px;
         z-index: 5;
-        background: linear-gradient(135deg, #2563eb, #1d4ed8);
+        background: linear-gradient(135deg, #10b981, #047857);
         color: #fff;
         padding: 3px 9px;
         border-radius: 20px;
         font-size: 11px;
         font-weight: 800;
-        box-shadow: 0 3px 8px rgba(37, 99, 235, 0.4);
+        box-shadow: 0 3px 8px rgba(5, 150, 105, 0.4);
         display: none;
       }
       .prod-hot.show {
@@ -685,7 +694,7 @@
         width: 100%;
         aspect-ratio: 1/1;
         overflow: hidden;
-        background: #eff6ff;
+        background: #ecfdf5;
         cursor: pointer;
       }
       .prod-img {
@@ -693,6 +702,7 @@
         object-fit: cover;
         transition: transform 0.4s;
       }
+
       .prod-card:hover .prod-img {
         transform: scale(1.07);
       }
@@ -766,7 +776,7 @@
         left: -3%;
         width: 106%;
         height: 1.5px;
-        background: #ef4444;
+        background: #f97316;
         transform: rotate(-12deg);
       }
       .prod-sale {
@@ -812,7 +822,7 @@
         color: #fff;
       }
       .prod-add-btn.added {
-        background: linear-gradient(135deg, #dc2626, #b91c1c);
+        background: linear-gradient(135deg, #ea580c, #c2410c);
       }
       .prod-qty-ctrl {
         display: none;
@@ -822,7 +832,7 @@
         border-radius: 8px;
         overflow: hidden;
         margin-top: 8px;
-        border: 1.5px solid #bfdbfe;
+        border: 1.5px solid #a7f3d0;
       }
       .prod-qty-ctrl.show {
         display: flex;
@@ -850,7 +860,7 @@
         color: #1e293b;
       }
 
-      /* ══ FEATURES SECTION (image 1 style) ══ */
+      /* ══ FEATURES SECTION ══ */
       .features-section {
         padding: 44px 16px;
         background: #fef9f5;
@@ -877,13 +887,12 @@
         text-align: center;
         transition: all 0.3s;
         height: 100%;
-        box-shadow: 0 3px 10px
-          linear-gradient(135deg, #ec4899, #a855f7, #2dd4bf);
+        box-shadow: 0 3px 10px rgba(5, 150, 105, 0.06);
       }
       .feat-card:hover {
         transform: translateY(-3px);
-        box-shadow: 0 10px 24px rgba(37, 99, 235, 0.12);
-        border-color: #5b8fcf;
+        box-shadow: 0 10px 24px rgba(5, 150, 105, 0.12);
+        border-color: #34d399;
       }
       .feat-icon-wrap {
         width: 56px;
@@ -896,10 +905,10 @@
         font-size: 26px;
       }
       .feat-icon-wrap.blue {
-        background: #dbeafe;
+        background: #d1fae5;
       }
       .feat-icon-wrap.red {
-        background: #fee2e2;
+        background: #ffedd5;
       }
       .feat-title {
         font-family: "Anek Bangla", sans-serif;
@@ -915,7 +924,7 @@
         line-height: 1.4;
       }
 
-      /* ══ HOW TO USE SECTION (image 2 style — dark navy) ══ */
+      /* ══ HOW TO USE SECTION (dark) ══ */
       .howto-section {
         background: var(--blue-900);
         padding: 50px 16px;
@@ -931,7 +940,7 @@
         height: 300px;
         background: radial-gradient(
           circle,
-          rgba(37, 99, 235, 0.35),
+          rgba(5, 150, 105, 0.35),
           transparent 70%
         );
         pointer-events: none;
@@ -945,7 +954,7 @@
         height: 300px;
         background: radial-gradient(
           circle,
-          rgba(220, 38, 38, 0.25),
+          rgba(234, 88, 12, 0.25),
           transparent 70%
         );
         pointer-events: none;
@@ -968,7 +977,7 @@
         top: 8px;
         bottom: 8px;
         width: 2px;
-        background: linear-gradient(180deg, #2563eb, #dc2626);
+        background: linear-gradient(180deg, #059669, #ea580c);
       }
       .howto-step {
         position: relative;
@@ -1013,12 +1022,12 @@
         font-weight: 800;
         font-size: 16px;
         font-family: "Anek Bangla", sans-serif;
-        box-shadow: 0 0 0 5px rgba(37, 99, 235, 0.18);
+        box-shadow: 0 0 0 5px rgba(5, 150, 105, 0.18);
         z-index: 3;
         flex-shrink: 0;
       }
 
-      /* Desktop zigzag timeline (matches reference layout) */
+      /* Desktop zigzag timeline */
       .howto-timeline {
         position: relative;
         max-width: 900px;
@@ -1031,7 +1040,7 @@
         top: 10px;
         bottom: 10px;
         width: 2px;
-        background: linear-gradient(180deg, #2563eb, #dc2626);
+        background: linear-gradient(180deg, #059669, #ea580c);
         transform: translateX(-50%);
       }
       .howto-row {
@@ -1059,7 +1068,7 @@
       /* ══ FINAL CTA SECTION ══ */
       .cta-section {
         padding: 50px 16px;
-        background: linear-gradient(135deg, #1d4ed8, #2563eb, #dc2626);
+        background: linear-gradient(135deg, #047857, #059669, #ea580c);
         text-align: center;
         font-family: "Anek Bangla", sans-serif;
         position: relative;
@@ -1098,7 +1107,7 @@
       }
       .btn-cta-main-white:hover {
         transform: translateY(-2px);
-        color: #1e40af;
+        color: #065f46;
         animation: none;
       }
       @keyframes pulse-ring-white {
@@ -1182,7 +1191,7 @@
       }
       .co-cart-item.in-cart {
         border-color: var(--red-500);
-        background: #fef2f2;
+        background: #fff7ed;
       }
       .co-cart-item:hover {
         border-color: var(--blue-500);
@@ -1199,9 +1208,9 @@
         height: 64px;
         object-fit: cover;
         border-radius: 8px;
-        background: #eff6ff;
+        background: #ecfdf5;
         flex-shrink: 0;
-        border: 1px solid #dbeafe;
+        border: 1px solid #d1fae5;
       }
       .co-cart-body {
         flex: 1;
@@ -1236,13 +1245,13 @@
         display: none;
         align-items: center;
         gap: 3px;
-        background: linear-gradient(135deg, #2563eb, #1d4ed8);
+        background: linear-gradient(135deg, #10b981, #047857);
         color: #fff;
         font-size: 10px;
         font-weight: 800;
         padding: 3px 9px;
         border-radius: 20px;
-        box-shadow: 0 3px 8px rgba(37, 99, 235, 0.4);
+        box-shadow: 0 3px 8px rgba(5, 150, 105, 0.4);
         position: absolute;
         top: 10px;
         right: 10px;
@@ -1265,7 +1274,7 @@
       .co-cart-qw {
         display: flex;
         align-items: center;
-        border: 1px solid #bfdbfe;
+        border: 1px solid #a7f3d0;
         border-radius: 6px;
         overflow: hidden;
         height: 28px;
@@ -1277,7 +1286,7 @@
       .co-cart-qb {
         width: 26px;
         height: 28px;
-        background: #eff6ff;
+        background: #ecfdf5;
         border: none;
         cursor: pointer;
         font-size: 15px;
@@ -1289,14 +1298,14 @@
         transition: background 0.15s;
       }
       .co-cart-qb:hover {
-        background: #dbeafe;
+        background: #d1fae5;
       }
       .co-cart-qi {
         width: 30px;
         height: 28px;
         border: none;
-        border-left: 1px solid #bfdbfe;
-        border-right: 1px solid #bfdbfe;
+        border-left: 1px solid #a7f3d0;
+        border-right: 1px solid #a7f3d0;
         text-align: center;
         font-size: 13px;
         outline: none;
@@ -1356,7 +1365,7 @@
       .ship-lbl.active,
       .ship-lbl:hover {
         border-color: var(--blue-500);
-        background: #eff6ff;
+        background: #ecfdf5;
       }
       .ship-lbl input[type="radio"] {
         width: 16px;
@@ -1367,7 +1376,7 @@
       .ship-icon {
         width: 36px;
         height: 36px;
-        background: #dbeafe;
+        background: #d1fae5;
         border-radius: 8px;
         display: flex;
         align-items: center;
@@ -1415,7 +1424,7 @@
       .cf input:focus,
       .cf textarea:focus {
         border-color: var(--blue-500);
-        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.1);
       }
       .cf input.err {
         border-color: var(--red-500);
@@ -1455,13 +1464,13 @@
         font-family: "Hind Siliguri", sans-serif;
       }
       .otbl thead th {
-        background: #eff6ff;
+        background: #ecfdf5;
         padding: 10px 14px;
         font-size: 13px;
         font-weight: 700;
         color: var(--blue-700);
         text-align: left;
-        border-bottom: 1px solid #dbeafe;
+        border-bottom: 1px solid #d1fae5;
       }
       .otbl thead th:last-child {
         text-align: right;
@@ -1534,8 +1543,8 @@
         height: 40px;
         object-fit: cover;
         border-radius: 6px;
-        background: #eff6ff;
-        border: 1px solid #dbeafe;
+        background: #ecfdf5;
+        border: 1px solid #d1fae5;
         flex-shrink: 0;
       }
       .oi-nm {
@@ -1602,7 +1611,7 @@
         padding: 15px;
         font-size: 18px;
         font-weight: 800;
-        background: linear-gradient(135deg, #dc2626, #b91c1c);
+        background: linear-gradient(135deg, #ea580c, #c2410c);
         color: #fff;
         border: none;
         border-radius: 12px;
@@ -1618,7 +1627,7 @@
       .co-btn:hover {
         transform: scale(1.01);
         animation: none;
-        box-shadow: 0 10px 24px rgba(220, 38, 38, 0.4);
+        box-shadow: 0 10px 24px rgba(234, 88, 12, 0.4);
       }
       .co-btn:disabled {
         background: #cbd5e1;
@@ -1683,7 +1692,7 @@
         transition: 0.2s;
       }
       .vid-modal-close:hover {
-        background: #dc2626;
+        background: #ea580c;
         color: #fff;
         transform: scale(1.08);
       }
@@ -1746,7 +1755,7 @@
         background: rgba(255, 255, 255, 0.85);
       }
       .oc-head {
-        background: #eff6ff;
+        background: #ecfdf5;
         padding: 32px 24px 28px;
         text-align: center;
         border-radius: 16px 16px 0 0;
@@ -1887,7 +1896,7 @@
         margin: 0;
       }
       .oc-banner {
-        background: linear-gradient(135deg, #dc2626, #b91c1c);
+        background: linear-gradient(135deg, #ea580c, #c2410c);
         padding: 22px 20px;
         text-align: center;
         border-radius: 0 0 16px 16px;
@@ -1901,7 +1910,7 @@
       .oc-shop-btn {
         display: inline-block;
         background: #fff;
-        color: #dc2626;
+        color: #ea580c;
         font-weight: 800;
         font-size: 13.5px;
         padding: 10px 26px;
@@ -1909,7 +1918,7 @@
         text-decoration: none;
       }
       .oc-shop-btn:hover {
-        background: #fee2e2;
+        background: #ffedd5;
       }
       @media (max-width: 420px) {
         .oc-meta {
@@ -1927,12 +1936,12 @@
         width: 100%;
         z-index: 9000;
         background: #fff;
-        border-top: 1.5px solid #fecaca;
+        border-top: 1.5px solid #fed7aa;
         padding: 10px 16px;
         display: flex;
         align-items: center;
         gap: 10px;
-        box-shadow: 0 -4px 20px rgba(220, 38, 38, 0.12);
+        box-shadow: 0 -4px 20px rgba(234, 88, 12, 0.12);
       }
       @media (min-width: 768px) {
         .mobile-sticky {
@@ -1954,7 +1963,7 @@
       .mobile-order-btn {
         flex: 1;
         padding: 12px;
-        background: linear-gradient(135deg, #dc2626, #b91c1c);
+        background: linear-gradient(135deg, #ea580c, #c2410c);
         color: #fff;
         border: none;
         border-radius: 10px;
@@ -1987,6 +1996,7 @@
         color: #475569;
         font-weight: 500;
       }
+
     </style>
   </head>
   <body>
@@ -2017,7 +2027,7 @@
       <div class="container">
         <div class="row justify-content-center">
           <div class="col-12 col-lg-9 text-center">
-            <div class="hero-tag sa">🎉 প্রিমিয়াম কোয়ালিটির কিচেন টুলস</div>
+            <!-- <div class="hero-tag sa">🎉 প্রিমিয়াম কোয়ালিটির কিচেন টুলস</div> -->
             <h1 class="hero-h1 sa">
               রান্নাঘরকে করুন আরও স্মার্ট<br />
               <span class="grad-text">Smart Kitchen Tools & Accessories</span>
@@ -2092,8 +2102,8 @@
           <div class="sec-label">🎁 আমাদের কালেকশন</div>
           <h2 class="sec-h2">দরকারি <span>কিচেন টুলস ও অ্যাক্সেসরিজ</span></h2>
           <p class="sec-desc">
-            প্রতিটি টুল টেকসই ও মানসম্মত উপকরণে তৈরি, প্রতিদিনের রান্নাকে
-            সহজ ও নিরাপদ করতে উপযুক্ত
+            প্রতিটি টুল টেকসই ও মানসম্মত উপকরণে তৈরি, প্রতিদিনের রান্নাকে সহজ ও
+            নিরাপদ করতে উপযুক্ত
           </p>
         </div>
 
@@ -2147,9 +2157,7 @@
             <div class="feat-card sa">
               <div class="feat-icon-wrap red">🧼</div>
               <div class="feat-title">সহজে পরিষ্কার করা যায়</div>
-              <div class="feat-sub">
-                ব্যবহারের পর সহজেই ধুয়ে ফেলা যায়
-              </div>
+              <div class="feat-sub">ব্যবহারের পর সহজেই ধুয়ে ফেলা যায়</div>
             </div>
           </div>
           <div class="col-6 col-md-4 col-lg-3">
@@ -2390,8 +2398,7 @@
           >
             <div class="ord-lbl">📋 অর্ডার সামারি</div>
             <div class="ord-box">
-              <table class="otbl
-              ">
+              <table class="otbl">
                 <thead>
                   <tr>
                     <th>Product</th>
@@ -2573,94 +2580,99 @@
       /* ══ PRODUCT DATA & CART LOGIC — Smart Kitchen Tools & Accessories ══ */
       const PRODS = {
         1: {
-          sku: "KT1001",
-          name: "Finger Safe Guard",
-          price: 99,
-          size: "Kitchen Safety",
-          img: "https://placehold.co/600x600/eff6ff/1d4ed8?text=Finger+Safe+Guard",
-        },
-        2: {
-          sku: "KT1002",
-          name: "Rotatable Glass Holder",
-          price: 899,
-          size: "Storage",
-          img: "https://placehold.co/600x600/eff6ff/1d4ed8?text=Rotatable+Glass+Holder",
-        },
-        3: {
-          sku: "KT1003",
-          name: "Oil Spray Bottle",
-          price: 399,
-          size: "Cooking Aid",
-          img: "https://placehold.co/600x600/eff6ff/1d4ed8?text=Oil+Spray+Bottle",
-        },
-        4: {
-          sku: "KT1004",
-          name: "Silicone Baking Mat",
-          price: 399,
-          size: "Baking",
-          img: "https://placehold.co/600x600/eff6ff/1d4ed8?text=Silicone+Baking+Mat",
-        },
-        5: {
-          sku: "KT1005",
-          name: "Waterproof Apron",
-          price: 199,
-          size: "Kitchen Wear",
-          img: "https://placehold.co/600x600/eff6ff/1d4ed8?text=Waterproof+Apron",
-        },
-        6: {
-          sku: "KT1006",
-          name: "Egg Box Tray",
-          price: 199,
-          size: "Storage",
-          img: "https://placehold.co/600x600/eff6ff/1d4ed8?text=Egg+Box+Tray",
-        },
-        7: {
-          sku: "KT1007",
-          name: "Masala Box",
-          price: 120,
-          size: "Storage",
-          img: "https://placehold.co/600x600/eff6ff/1d4ed8?text=Masala+Box",
-        },
-        8: {
-          sku: "KT1008",
-          name: "Hand Vegetable Chopper",
-          price: 499,
-          size: "Prep Tool",
-          img: "https://placehold.co/600x600/eff6ff/1d4ed8?text=Vegetable+Chopper",
-        },
-        9: {
-          sku: "KT1009",
-          name: "Fish Cleaner",
-          price: 160,
-          size: "Prep Tool",
-          img: "https://placehold.co/600x600/eff6ff/1d4ed8?text=Fish+Cleaner",
-        },
-        10: {
-          sku: "KT1010",
-          name: "Kitchen Hand Gloves Double Layer",
-          price: 250,
-          size: "Kitchen Safety",
-          img: "https://placehold.co/600x600/eff6ff/1d4ed8?text=Kitchen+Hand+Gloves",
-        },
-        11: {
-          sku: "KT1011",
-          name: "PureFlow 360™ Advanced Faucet Water Purifier",
-          price: 199,
-          orig: 450,
-          size: "Water Purifier",
-          img: "https://placehold.co/600x600/eff6ff/1d4ed8?text=PureFlow+360",
-        },
-        12: {
           sku: "KT1012",
           name: "16-in-1 Vegetable Cutter & Slicer",
           price: 699,
           orig: 1099,
           size: "Prep Tool",
-          img: "https://placehold.co/600x600/eff6ff/1d4ed8?text=16-in-1+Vegetable+Cutter",
+          img: "smart_kitchen_asset/Vegetable_Cutter4.webp",
+        },
+        2: {
+          sku: "KT1011",
+          name: "PureFlow 360™ Advanced Faucet Water Purifier",
+          price: 199,
+          orig: 450,
+          size: "Water Purifier",
+          img: "smart_kitchen_asset/PureFlow 360™_Advanced_Faucet_Water_Filter.webp",
+        },
+        3: {
+          sku: "KT1010",
+          name: "Kitchen Hand Gloves Double Layer",
+          price: 250,
+          size: "Kitchen Safety",
+          img: "smart_kitchen_asset/Kitchen_Hand_Gloves_Double_Layer.webp",
+        },
+        4: {
+          sku: "KT1009",
+          name: "Fish Cleaner",
+          price: 160,
+          size: "Prep Tool",
+          img: "smart_kitchen_asset/Fish_Cleaner3.webp",
+        },
+        5: {
+          sku: "KT1008",
+          name: "Hand Vegetable Chopper",
+          price: 499,
+          size: "Prep Tool",
+          img: "smart_kitchen_asset/Hand_Vegetable_Chopper.webp",
+        },
+        6: {
+          sku: "KT1007",
+          name: "Masala Box",
+          price: 120,
+          size: "Storage",
+          img: "smart_kitchen_asset/Masala_Box.webp",
+        },
+        7: {
+          sku: "KT1006",
+          name: "Egg Box Tray",
+          price: 199,
+          size: "Storage",
+          img: "smart_kitchen_asset/Egg_Box_Tray.webp",
+        },
+        8: {
+          sku: "KT1005",
+          name: "Waterproof Apron",
+          price: 199,
+          size: "Kitchen Wear",
+          img: "smart_kitchen_asset/Waterproof_Apron2.webp",
+        },
+        9: {
+          sku: "KT1004",
+          name: "Silicone Baking Mat",
+          price: 399,
+          size: "Baking",
+          img: "smart_kitchen_asset/Silicone_Baking_Mat.webp",
+        },
+        10: {
+          sku: "KT1003",
+          name: "Oil Spray Bottle",
+          price: 399,
+          size: "Cooking Aid",
+          img: "smart_kitchen_asset/Oil_Spray_Bottle2.webp",
+        },
+        11: {
+          sku: "KT1002",
+          name: "Rotatable Glass Holder",
+          price: 899,
+          size: "Storage",
+          img: "smart_kitchen_asset/Rotatable_Glass_Holder2.webp",
+        },
+        12: {
+          sku: "KT1001",
+          name: "Finger Safe Guard",
+          price: 99,
+          size: "Kitchen Safety",
+          img: "smart_kitchen_asset/Finger_Safe_Guard.webp",
         },
       };
-      /* 16-in-1 Vegetable Cutter & Slicer (id 12) pre-selected by default */
-      let SELECTED = { 12: { qty: 1 } };
+      /* Single source of truth for product order — both the collection grid
+       ("আমাদের কালেকশন") and the checkout list ("Your Products") map from
+       this same array, so they always stay in sync. */
+      const PROD_IDS = Object.keys(PRODS);
+
+      /* 16-in-1 Vegetable Cutter & Slicer (id 1) pre-selected by default */
+      let SELECTED = { 1: { qty: 1 } };
       let shipCost = 50,
         shipMode = "in";
 
@@ -2668,7 +2680,7 @@
       function renderProductGrid() {
         const grid = document.getElementById("products-grid");
         let html = "";
-        Object.keys(PRODS).reverse().forEach((id) => {
+        PROD_IDS.forEach((id) => {
           const p = PRODS[id];
           const isSel = !!SELECTED[id];
           const savePct = p.orig
@@ -2708,7 +2720,7 @@
       function renderCheckoutGrid() {
         const grid = document.getElementById("co-cart-grid");
         let html = "";
-        Object.keys(PRODS).reverse().forEach((id) => {
+        PROD_IDS.forEach((id) => {
           const p = PRODS[id];
           const isSel = !!SELECTED[id];
           const qty = isSel ? SELECTED[id].qty : 1;
